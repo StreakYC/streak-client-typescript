@@ -1,3 +1,3 @@
-export type { DeleteV1ApikeysApiKeyKeyRequest } from "./DeleteV1ApikeysApiKeyKeyRequest.js";
-export type { GetV1ApikeysRequest } from "./GetV1ApikeysRequest.js";
-export type { PutV1ApikeysRequest } from "./PutV1ApikeysRequest.js";
+export type { CreateApiKeyRequest } from "./CreateApiKeyRequest.js";
+export type { DeleteApiKeyRequest } from "./DeleteApiKeyRequest.js";
+export type { GetApiKeysRequest } from "./GetApiKeysRequest.js";

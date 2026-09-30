@@ -4,7 +4,7 @@ import { StreakClient } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("CommentsClient", () => {
-    test("listComments", async () => {
+    test("getComments", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -36,7 +36,7 @@ describe("CommentsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.comments.listComments({
+        const response = await client.comments.getComments({
             boxKey: "boxKey",
         });
         expect(response).toEqual(rawResponseBody);
@@ -201,7 +201,7 @@ describe("CommentsClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("removeCommentReaction", async () => {
+    test("unreactToComment", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = { emoji: "emoji" };
@@ -229,7 +229,7 @@ describe("CommentsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.comments.removeCommentReaction({
+        const response = await client.comments.unreactToComment({
             commentKey: "commentKey",
             body: {
                 emoji: "emoji",

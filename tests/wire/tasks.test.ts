@@ -4,7 +4,7 @@ import { StreakClient } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("TasksClient", () => {
-    test("listBoxTasks", async () => {
+    test("getTasksForBox", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -60,7 +60,7 @@ describe("TasksClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.tasks.listBoxTasks({
+        const response = await client.tasks.getTasksForBox({
             boxKey: "boxKey",
         });
         expect(response).toEqual(rawResponseBody);
@@ -141,7 +141,7 @@ describe("TasksClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("listUpcomingTasks", async () => {
+    test("getAssignedTasks", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -191,7 +191,7 @@ describe("TasksClient", () => {
 
         server.mockEndpoint().get("/v2/tasks").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
-        const response = await client.tasks.listUpcomingTasks();
+        const response = await client.tasks.getAssignedTasks();
         expect(response).toEqual(rawResponseBody);
     });
 

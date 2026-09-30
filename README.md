@@ -10,7 +10,6 @@ The Streak TypeScript library provides convenient access to the Streak APIs from
 - [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
-- [Environments](#environments)
 - [Request and Response Types](#request-and-response-types)
 - [Exception Handling](#exception-handling)
 - [Advanced](#advanced)
@@ -44,21 +43,9 @@ Instantiate and use the client with the following:
 import { StreakClient } from "@streakyc/streak";
 
 const client = new StreakClient({ token: "YOUR_TOKEN" });
-await client.pipeline.updatePipelineField({
+await client.pipelines.updateField({
     pipelineKey: "pipelineKey",
     fieldKey: "fieldKey"
-});
-```
-
-## Environments
-
-This SDK allows you to configure different environments for API requests.
-
-```typescript
-import { StreakClient, StreakEnvironment } from "@streakyc/streak";
-
-const client = new StreakClient({
-    environment: StreakEnvironment.Default,
 });
 ```
 
@@ -70,7 +57,7 @@ following namespace:
 ```typescript
 import { Streak } from "@streakyc/streak";
 
-const request: Streak.GetV1ApikeysRequest = {
+const request: Streak.GetApiKeysRequest = {
     ...
 };
 ```
@@ -84,7 +71,7 @@ will be thrown.
 import { StreakError } from "@streakyc/streak";
 
 try {
-    await client.pipeline.updatePipelineField(...);
+    await client.pipelines.updateField(...);
 } catch (err) {
     if (err instanceof StreakError) {
         console.log(err.statusCode);
@@ -121,7 +108,7 @@ const client = new StreakClient({
     }
 });
 
-const response = await client.pipeline.updatePipelineField(..., {
+const response = await client.pipelines.updateField(..., {
     headers: {
         'X-Custom-Header': 'custom value'
     }
@@ -133,7 +120,7 @@ const response = await client.pipeline.updatePipelineField(..., {
 If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
 
 ```typescript
-const response = await client.pipeline.updatePipelineField(..., {
+const response = await client.pipelines.updateField(..., {
     queryParams: {
         'customQueryParamKey': 'custom query param value'
     }
@@ -163,7 +150,7 @@ Which status codes are retried depends on the `retryStatusCodes` generator confi
 Use the `maxRetries` request option to configure this behavior.
 
 ```typescript
-const response = await client.pipeline.updatePipelineField(..., {
+const response = await client.pipelines.updateField(..., {
     maxRetries: 0 // override maxRetries at the request level
 });
 ```
@@ -173,7 +160,7 @@ const response = await client.pipeline.updatePipelineField(..., {
 The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
 
 ```typescript
-const response = await client.pipeline.updatePipelineField(..., {
+const response = await client.pipelines.updateField(..., {
     timeoutInSeconds: 30 // override timeout to 30s
 });
 ```
@@ -184,7 +171,7 @@ The SDK allows users to abort requests at any point by passing in an abort signa
 
 ```typescript
 const controller = new AbortController();
-const response = await client.pipeline.updatePipelineField(..., {
+const response = await client.pipelines.updateField(..., {
     abortSignal: controller.signal
 });
 controller.abort(); // aborts the request
@@ -196,7 +183,7 @@ The SDK provides access to raw response data, including headers, through the `.w
 The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
 
 ```typescript
-const { data, rawResponse } = await client.pipeline.updatePipelineField(...).withRawResponse();
+const { data, rawResponse } = await client.pipelines.updateField(...).withRawResponse();
 
 console.log(data);
 console.log(rawResponse.headers['X-My-Header']);

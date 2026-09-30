@@ -16,6 +16,9 @@ export declare namespace CommentsClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * Comment operations
+ */
 export class CommentsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CommentsClient.Options>;
 
@@ -26,26 +29,26 @@ export class CommentsClient {
     /**
      * Lists comments on a box
      *
-     * @param {Streak.GetV2BoxesBoxKeyCommentsRequest} request
+     * @param {Streak.GetCommentsRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.comments.listComments({
+     *     await client.comments.getComments({
      *         boxKey: "boxKey"
      *     })
      */
-    public listComments(
-        request: Streak.GetV2BoxesBoxKeyCommentsRequest,
+    public getComments(
+        request: Streak.GetCommentsRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.CommentListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__listComments(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getComments(request, requestOptions));
     }
 
-    private async __listComments(
-        request: Streak.GetV2BoxesBoxKeyCommentsRequest,
+    private async __getComments(
+        request: Streak.GetCommentsRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.CommentListResponse>> {
         const { boxKey } = request;
@@ -156,7 +159,7 @@ export class CommentsClient {
     /**
      * Returns a comment by key
      *
-     * @param {Streak.GetV2CommentsCommentKeyRequest} request
+     * @param {Streak.GetCommentRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -168,14 +171,14 @@ export class CommentsClient {
      *     })
      */
     public getComment(
-        request: Streak.GetV2CommentsCommentKeyRequest,
+        request: Streak.GetCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.Comment> {
         return core.HttpResponsePromise.fromPromise(this.__getComment(request, requestOptions));
     }
 
     private async __getComment(
-        request: Streak.GetV2CommentsCommentKeyRequest,
+        request: Streak.GetCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.Comment>> {
         const { commentKey } = request;
@@ -285,7 +288,7 @@ export class CommentsClient {
     /**
      * Deletes a comment by key
      *
-     * @param {Streak.DeleteV2CommentsCommentKeyRequest} request
+     * @param {Streak.DeleteCommentRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -297,14 +300,14 @@ export class CommentsClient {
      *     })
      */
     public deleteComment(
-        request: Streak.DeleteV2CommentsCommentKeyRequest,
+        request: Streak.DeleteCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.OperationResponse> {
         return core.HttpResponsePromise.fromPromise(this.__deleteComment(request, requestOptions));
     }
 
     private async __deleteComment(
-        request: Streak.DeleteV2CommentsCommentKeyRequest,
+        request: Streak.DeleteCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
         const { commentKey } = request;
@@ -348,7 +351,7 @@ export class CommentsClient {
     /**
      * Adds an emoji reaction to a comment
      *
-     * @param {Streak.PostV2CommentsCommentKeyReactRequest} request
+     * @param {Streak.ReactToCommentRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -363,14 +366,14 @@ export class CommentsClient {
      *     })
      */
     public reactToComment(
-        request: Streak.PostV2CommentsCommentKeyReactRequest,
+        request: Streak.ReactToCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.Comment> {
         return core.HttpResponsePromise.fromPromise(this.__reactToComment(request, requestOptions));
     }
 
     private async __reactToComment(
-        request: Streak.PostV2CommentsCommentKeyReactRequest,
+        request: Streak.ReactToCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.Comment>> {
         const { commentKey, body: _body } = request;
@@ -422,29 +425,29 @@ export class CommentsClient {
     /**
      * Removes an emoji reaction from a comment
      *
-     * @param {Streak.PostV2CommentsCommentKeyUnreactRequest} request
+     * @param {Streak.UnreactToCommentRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.comments.removeCommentReaction({
+     *     await client.comments.unreactToComment({
      *         commentKey: "commentKey",
      *         body: {
      *             emoji: "emoji"
      *         }
      *     })
      */
-    public removeCommentReaction(
-        request: Streak.PostV2CommentsCommentKeyUnreactRequest,
+    public unreactToComment(
+        request: Streak.UnreactToCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.Comment> {
-        return core.HttpResponsePromise.fromPromise(this.__removeCommentReaction(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__unreactToComment(request, requestOptions));
     }
 
-    private async __removeCommentReaction(
-        request: Streak.PostV2CommentsCommentKeyUnreactRequest,
+    private async __unreactToComment(
+        request: Streak.UnreactToCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.Comment>> {
         const { commentKey, body: _body } = request;

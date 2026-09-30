@@ -17,6 +17,9 @@ export declare namespace TasksClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * Task operations
+ */
 export class TasksClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<TasksClient.Options>;
 
@@ -27,26 +30,26 @@ export class TasksClient {
     /**
      * Lists tasks on a box, ordered by creation date.
      *
-     * @param {Streak.GetV2BoxesBoxKeyTasksRequest} request
+     * @param {Streak.GetTasksForBoxRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.tasks.listBoxTasks({
+     *     await client.tasks.getTasksForBox({
      *         boxKey: "boxKey"
      *     })
      */
-    public listBoxTasks(
-        request: Streak.GetV2BoxesBoxKeyTasksRequest,
+    public getTasksForBox(
+        request: Streak.GetTasksForBoxRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.TaskListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__listBoxTasks(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getTasksForBox(request, requestOptions));
     }
 
-    private async __listBoxTasks(
-        request: Streak.GetV2BoxesBoxKeyTasksRequest,
+    private async __getTasksForBox(
+        request: Streak.GetTasksForBoxRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.TaskListResponse>> {
         const { boxKey, limit, page } = request;
@@ -165,24 +168,24 @@ export class TasksClient {
     /**
      * Lists tasks across all pipelines and boxes. By default, returns incomplete tasks assigned to the current user before tomorrow in the user's timezone, which includes today's and overdue tasks. Use userKeys, pipelineKey, includeCompleted, direction, limit, and sortOrder to page through other agenda slices.
      *
-     * @param {Streak.GetV2TasksRequest} request
+     * @param {Streak.GetAssignedTasksRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.tasks.listUpcomingTasks()
+     *     await client.tasks.getAssignedTasks()
      */
-    public listUpcomingTasks(
-        request: Streak.GetV2TasksRequest = {},
+    public getAssignedTasks(
+        request: Streak.GetAssignedTasksRequest = {},
         requestOptions?: TasksClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.TaskListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__listUpcomingTasks(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getAssignedTasks(request, requestOptions));
     }
 
-    private async __listUpcomingTasks(
-        request: Streak.GetV2TasksRequest = {},
+    private async __getAssignedTasks(
+        request: Streak.GetAssignedTasksRequest = {},
         requestOptions?: TasksClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.TaskListResponse>> {
         const { direction, includeCompleted, limit, pipelineKey, sortOrder, userKeys } = request;
@@ -238,7 +241,7 @@ export class TasksClient {
     /**
      * Returns a single task by key.
      *
-     * @param {Streak.GetV2TasksTaskKeyRequest} request
+     * @param {Streak.GetTaskRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -250,14 +253,14 @@ export class TasksClient {
      *     })
      */
     public getTask(
-        request: Streak.GetV2TasksTaskKeyRequest,
+        request: Streak.GetTaskRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.Task> {
         return core.HttpResponsePromise.fromPromise(this.__getTask(request, requestOptions));
     }
 
     private async __getTask(
-        request: Streak.GetV2TasksTaskKeyRequest,
+        request: Streak.GetTaskRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.Task>> {
         const { taskKey } = request;
@@ -367,7 +370,7 @@ export class TasksClient {
     /**
      * Deletes a task by key.
      *
-     * @param {Streak.DeleteV2TasksTaskKeyRequest} request
+     * @param {Streak.DeleteTaskRequest} request
      * @param {TasksClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -379,14 +382,14 @@ export class TasksClient {
      *     })
      */
     public deleteTask(
-        request: Streak.DeleteV2TasksTaskKeyRequest,
+        request: Streak.DeleteTaskRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.OperationResponse> {
         return core.HttpResponsePromise.fromPromise(this.__deleteTask(request, requestOptions));
     }
 
     private async __deleteTask(
-        request: Streak.DeleteV2TasksTaskKeyRequest,
+        request: Streak.DeleteTaskRequest,
         requestOptions?: TasksClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
         const { taskKey } = request;

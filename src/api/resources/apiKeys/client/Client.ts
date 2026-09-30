@@ -15,6 +15,9 @@ export declare namespace ApiKeysClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * API key operations
+ */
 export class ApiKeysClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ApiKeysClient.Options>;
 
@@ -25,24 +28,24 @@ export class ApiKeysClient {
     /**
      * Lists API keys owned by the current user
      *
-     * @param {Streak.GetV1ApikeysRequest} request
+     * @param {Streak.GetApiKeysRequest} request
      * @param {ApiKeysClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.apiKeys.listApiKeys()
+     *     await client.apiKeys.getApiKeys()
      */
-    public listApiKeys(
-        request: Streak.GetV1ApikeysRequest = {},
+    public getApiKeys(
+        request: Streak.GetApiKeysRequest = {},
         requestOptions?: ApiKeysClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.ApiKey[]> {
-        return core.HttpResponsePromise.fromPromise(this.__listApiKeys(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getApiKeys(request, requestOptions));
     }
 
-    private async __listApiKeys(
-        request: Streak.GetV1ApikeysRequest = {},
+    private async __getApiKeys(
+        request: Streak.GetApiKeysRequest = {},
         requestOptions?: ApiKeysClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.ApiKey[]>> {
         const { limit, page } = request;
@@ -94,7 +97,7 @@ export class ApiKeysClient {
     /**
      * Creates an API key for the current user
      *
-     * @param {Streak.PutV1ApikeysRequest} request
+     * @param {Streak.CreateApiKeyRequest} request
      * @param {ApiKeysClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -104,14 +107,14 @@ export class ApiKeysClient {
      *     await client.apiKeys.createApiKey()
      */
     public createApiKey(
-        request: Streak.PutV1ApikeysRequest = {},
+        request: Streak.CreateApiKeyRequest = {},
         requestOptions?: ApiKeysClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.ApiKey> {
         return core.HttpResponsePromise.fromPromise(this.__createApiKey(request, requestOptions));
     }
 
     private async __createApiKey(
-        request: Streak.PutV1ApikeysRequest = {},
+        request: Streak.CreateApiKeyRequest = {},
         requestOptions?: ApiKeysClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.ApiKey>> {
         const { teamKey } = request;
@@ -162,7 +165,7 @@ export class ApiKeysClient {
     /**
      * Deletes an API key by key
      *
-     * @param {Streak.DeleteV1ApikeysApiKeyKeyRequest} request
+     * @param {Streak.DeleteApiKeyRequest} request
      * @param {ApiKeysClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -174,14 +177,14 @@ export class ApiKeysClient {
      *     })
      */
     public deleteApiKey(
-        request: Streak.DeleteV1ApikeysApiKeyKeyRequest,
+        request: Streak.DeleteApiKeyRequest,
         requestOptions?: ApiKeysClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.OperationResponse> {
         return core.HttpResponsePromise.fromPromise(this.__deleteApiKey(request, requestOptions));
     }
 
     private async __deleteApiKey(
-        request: Streak.DeleteV1ApikeysApiKeyKeyRequest,
+        request: Streak.DeleteApiKeyRequest,
         requestOptions?: ApiKeysClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
         const { apiKeyKey } = request;

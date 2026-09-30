@@ -1,6 +1,6 @@
 {
     "name": "@streakyc/streak",
-    "version": "0.8.1",
+    "version": "0.8.2",
     "private": false,
     "repository": {
         "type": "git",
@@ -44,27 +44,16 @@
             },
             "default": "./dist/cjs/api/resources/boxes/exports.js"
         },
-        "./pipeline": {
+        "./pipelines": {
             "import": {
-                "types": "./dist/esm/api/resources/pipeline/exports.d.mts",
-                "default": "./dist/esm/api/resources/pipeline/exports.mjs"
+                "types": "./dist/esm/api/resources/pipelines/exports.d.mts",
+                "default": "./dist/esm/api/resources/pipelines/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/pipeline/exports.d.ts",
-                "default": "./dist/cjs/api/resources/pipeline/exports.js"
+                "types": "./dist/cjs/api/resources/pipelines/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pipelines/exports.js"
             },
-            "default": "./dist/cjs/api/resources/pipeline/exports.js"
-        },
-        "./search": {
-            "import": {
-                "types": "./dist/esm/api/resources/search/exports.d.mts",
-                "default": "./dist/esm/api/resources/search/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/search/exports.d.ts",
-                "default": "./dist/cjs/api/resources/search/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/search/exports.js"
+            "default": "./dist/cjs/api/resources/pipelines/exports.js"
         },
         "./users": {
             "import": {
@@ -110,49 +99,49 @@
             },
             "default": "./dist/cjs/api/resources/tasks/exports.js"
         },
-        "./contact": {
+        "./contacts": {
             "import": {
-                "types": "./dist/esm/api/resources/contact/exports.d.mts",
-                "default": "./dist/esm/api/resources/contact/exports.mjs"
+                "types": "./dist/esm/api/resources/contacts/exports.d.mts",
+                "default": "./dist/esm/api/resources/contacts/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/contact/exports.d.ts",
-                "default": "./dist/cjs/api/resources/contact/exports.js"
+                "types": "./dist/cjs/api/resources/contacts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/contacts/exports.js"
             },
-            "default": "./dist/cjs/api/resources/contact/exports.js"
+            "default": "./dist/cjs/api/resources/contacts/exports.js"
         },
-        "./organization": {
+        "./organizations": {
             "import": {
-                "types": "./dist/esm/api/resources/organization/exports.d.mts",
-                "default": "./dist/esm/api/resources/organization/exports.mjs"
+                "types": "./dist/esm/api/resources/organizations/exports.d.mts",
+                "default": "./dist/esm/api/resources/organizations/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/organization/exports.d.ts",
-                "default": "./dist/cjs/api/resources/organization/exports.js"
+                "types": "./dist/cjs/api/resources/organizations/exports.d.ts",
+                "default": "./dist/cjs/api/resources/organizations/exports.js"
             },
-            "default": "./dist/cjs/api/resources/organization/exports.js"
+            "default": "./dist/cjs/api/resources/organizations/exports.js"
         },
-        "./pipelineStage": {
+        "./pipelineStages": {
             "import": {
-                "types": "./dist/esm/api/resources/pipelineStage/exports.d.mts",
-                "default": "./dist/esm/api/resources/pipelineStage/exports.mjs"
+                "types": "./dist/esm/api/resources/pipelineStages/exports.d.mts",
+                "default": "./dist/esm/api/resources/pipelineStages/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/pipelineStage/exports.d.ts",
-                "default": "./dist/cjs/api/resources/pipelineStage/exports.js"
+                "types": "./dist/cjs/api/resources/pipelineStages/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
             },
-            "default": "./dist/cjs/api/resources/pipelineStage/exports.js"
+            "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
         },
-        "./team": {
+        "./teams": {
             "import": {
-                "types": "./dist/esm/api/resources/team/exports.d.mts",
-                "default": "./dist/esm/api/resources/team/exports.mjs"
+                "types": "./dist/esm/api/resources/teams/exports.d.mts",
+                "default": "./dist/esm/api/resources/teams/exports.mjs"
             },
             "require": {
-                "types": "./dist/cjs/api/resources/team/exports.d.ts",
-                "default": "./dist/cjs/api/resources/team/exports.js"
+                "types": "./dist/cjs/api/resources/teams/exports.d.ts",
+                "default": "./dist/cjs/api/resources/teams/exports.js"
             },
-            "default": "./dist/cjs/api/resources/team/exports.js"
+            "default": "./dist/cjs/api/resources/teams/exports.js"
         },
         "./package.json": "./package.json"
     },

@@ -1,6 +1,6 @@
-export type { DeleteV2TasksTaskKeyRequest } from "./DeleteV2TasksTaskKeyRequest.js";
-export type { GetV2BoxesBoxKeyTasksRequest } from "./GetV2BoxesBoxKeyTasksRequest.js";
-export type { GetV2TasksRequest } from "./GetV2TasksRequest.js";
-export type { GetV2TasksTaskKeyRequest } from "./GetV2TasksTaskKeyRequest.js";
+export type { DeleteTaskRequest } from "./DeleteTaskRequest.js";
+export type { GetAssignedTasksRequest } from "./GetAssignedTasksRequest.js";
+export type { GetTaskRequest } from "./GetTaskRequest.js";
+export type { GetTasksForBoxRequest } from "./GetTasksForBoxRequest.js";
 export type { TaskCreateBody } from "./TaskCreateBody.js";
 export type { TaskUpdateBody } from "./TaskUpdateBody.js";

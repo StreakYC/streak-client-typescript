@@ -39,7 +39,7 @@ describe("UsersClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("getUserByKey", async () => {
+    test("getUser", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -70,13 +70,13 @@ describe("UsersClient", () => {
 
         server.mockEndpoint().get("/v1/users/userKey").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
-        const response = await client.users.getUserByKey({
+        const response = await client.users.getUser({
             userKey: "userKey",
         });
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("updateUserByKey", async () => {
+    test("updateUser", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
         const rawRequestBody = {};
@@ -114,13 +114,13 @@ describe("UsersClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.users.updateUserByKey({
+        const response = await client.users.updateUser({
             userKey: "userKey",
         });
         expect(response).toEqual(rawResponseBody);
     });
 
-    test("getAllUsersOnTeam", async () => {
+    test("getUsersOnTeam", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -162,7 +162,7 @@ describe("UsersClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.users.getAllUsersOnTeam({
+        const response = await client.users.getUsersOnTeam({
             teamKey: "teamKey",
         });
         expect(response).toEqual(rawResponseBody);

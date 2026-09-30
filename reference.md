@@ -1,6 +1,69 @@
 # Reference
-## ApiKeys
-<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">listApiKeys</a>({ ...params }) -> Streak.ApiKey[]</code></summary>
+<details><summary><code>client.<a href="/src/Client.ts">search</a>({ ...params }) -> Streak.SearchResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Searches visible boxes, contacts, and organizations by query, or visible boxes by exact name. Exactly one of query or name must be provided.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.search();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Streak.SearchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `StreakClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## API Keys
+<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">getApiKeys</a>({ ...params }) -> Streak.ApiKey[]</code></summary>
 <dl>
 <dd>
 
@@ -27,7 +90,7 @@ Lists API keys owned by the current user
 <dd>
 
 ```typescript
-await client.apiKeys.listApiKeys();
+await client.apiKeys.getApiKeys();
 
 ```
 </dd>
@@ -43,7 +106,7 @@ await client.apiKeys.listApiKeys();
 <dl>
 <dd>
 
-**request:** `Streak.GetV1ApikeysRequest` 
+**request:** `Streak.GetApiKeysRequest` 
     
 </dd>
 </dl>
@@ -106,7 +169,7 @@ await client.apiKeys.createApiKey();
 <dl>
 <dd>
 
-**request:** `Streak.PutV1ApikeysRequest` 
+**request:** `Streak.CreateApiKeyRequest` 
     
 </dd>
 </dl>
@@ -171,7 +234,7 @@ await client.apiKeys.deleteApiKey({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV1ApikeysApiKeyKeyRequest` 
+**request:** `Streak.DeleteApiKeyRequest` 
     
 </dd>
 </dl>
@@ -237,7 +300,7 @@ await client.boxes.getBoxMarkdown({
 <dl>
 <dd>
 
-**request:** `Streak.GetV1BoxesBoxKeyMdRequest` 
+**request:** `Streak.GetBoxMarkdownRequest` 
     
 </dd>
 </dl>
@@ -257,8 +320,8 @@ await client.boxes.getBoxMarkdown({
 </dl>
 </details>
 
-## Pipeline
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">listPipelineFields</a>({ ...params }) -> Streak.PipelineField[]</code></summary>
+## Pipelines
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">listFields</a>({ ...params }) -> Streak.PipelineField[]</code></summary>
 <dl>
 <dd>
 
@@ -285,7 +348,7 @@ Returns the fields in a pipeline in their stored order.
 <dd>
 
 ```typescript
-await client.pipeline.listPipelineFields({
+await client.pipelines.listFields({
     pipelineKey: "pipelineKey"
 });
 
@@ -303,7 +366,7 @@ await client.pipeline.listPipelineFields({
 <dl>
 <dd>
 
-**request:** `Streak.GetV1PipelinesPipelineKeyFieldsRequest` 
+**request:** `Streak.ListFieldsRequest` 
     
 </dd>
 </dl>
@@ -311,7 +374,7 @@ await client.pipeline.listPipelineFields({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -323,7 +386,7 @@ await client.pipeline.listPipelineFields({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">getPipelineField</a>({ ...params }) -> Streak.PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">getField</a>({ ...params }) -> Streak.PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -350,7 +413,7 @@ Returns a field by its key within a pipeline.
 <dd>
 
 ```typescript
-await client.pipeline.getPipelineField({
+await client.pipelines.getField({
     pipelineKey: "pipelineKey",
     fieldKey: "fieldKey"
 });
@@ -369,7 +432,7 @@ await client.pipeline.getPipelineField({
 <dl>
 <dd>
 
-**request:** `Streak.GetV1PipelinesPipelineKeyFieldsFieldKeyRequest` 
+**request:** `Streak.GetFieldRequest` 
     
 </dd>
 </dl>
@@ -377,7 +440,7 @@ await client.pipeline.getPipelineField({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -389,7 +452,7 @@ await client.pipeline.getPipelineField({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">updatePipelineField</a>({ ...params }) -> Streak.PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">updateField</a>({ ...params }) -> Streak.PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -416,7 +479,7 @@ Updates a field's name, default value, options, or AI settings.
 <dd>
 
 ```typescript
-await client.pipeline.updatePipelineField({
+await client.pipelines.updateField({
     pipelineKey: "pipelineKey",
     fieldKey: "fieldKey"
 });
@@ -443,7 +506,7 @@ await client.pipeline.updatePipelineField({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -455,7 +518,7 @@ await client.pipeline.updatePipelineField({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">deletePipelineField</a>({ ...params }) -> Streak.OperationResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">deleteField</a>({ ...params }) -> Streak.OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -482,7 +545,7 @@ Deletes a custom field and clears the value from all the pipeline's boxes.
 <dd>
 
 ```typescript
-await client.pipeline.deletePipelineField({
+await client.pipelines.deleteField({
     pipelineKey: "pipelineKey",
     fieldKey: "fieldKey"
 });
@@ -501,7 +564,7 @@ await client.pipeline.deletePipelineField({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV1PipelinesPipelineKeyFieldsFieldKeyRequest` 
+**request:** `Streak.DeleteFieldRequest` 
     
 </dd>
 </dl>
@@ -509,7 +572,7 @@ await client.pipeline.deletePipelineField({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -521,7 +584,7 @@ await client.pipeline.deletePipelineField({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">listPipelines</a>({ ...params }) -> Streak.PipelineListResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">listPipelines</a>({ ...params }) -> Streak.PipelineListResponse</code></summary>
 <dl>
 <dd>
 
@@ -548,7 +611,7 @@ Lists pipelines accessible to the current user.
 <dd>
 
 ```typescript
-await client.pipeline.listPipelines();
+await client.pipelines.listPipelines();
 
 ```
 </dd>
@@ -564,7 +627,7 @@ await client.pipeline.listPipelines();
 <dl>
 <dd>
 
-**request:** `Streak.GetV2PipelinesRequest` 
+**request:** `Streak.ListPipelinesRequest` 
     
 </dd>
 </dl>
@@ -572,7 +635,7 @@ await client.pipeline.listPipelines();
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -584,7 +647,7 @@ await client.pipeline.listPipelines();
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">createPipeline</a>({ ...params }) -> void</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">createPipeline</a>({ ...params }) -> Streak.Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -611,7 +674,7 @@ Creates a basic pipeline.
 <dd>
 
 ```typescript
-await client.pipeline.createPipeline({
+await client.pipelines.createPipeline({
     name: "name",
     teamKey: "teamKey",
     stages: ["stages"]
@@ -639,7 +702,7 @@ await client.pipeline.createPipeline({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -651,7 +714,7 @@ await client.pipeline.createPipeline({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">getPipeline</a>({ ...params }) -> Streak.Pipeline</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">getPipeline</a>({ ...params }) -> Streak.Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -678,7 +741,7 @@ Returns a pipeline by key.
 <dd>
 
 ```typescript
-await client.pipeline.getPipeline({
+await client.pipelines.getPipeline({
     pipelineKey: "pipelineKey"
 });
 
@@ -696,7 +759,7 @@ await client.pipeline.getPipeline({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2PipelinesPipelineKeyRequest` 
+**request:** `Streak.GetPipelineRequest` 
     
 </dd>
 </dl>
@@ -704,7 +767,7 @@ await client.pipeline.getPipeline({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -716,7 +779,7 @@ await client.pipeline.getPipeline({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">updatePipeline</a>({ ...params }) -> Streak.Pipeline</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">updatePipeline</a>({ ...params }) -> Streak.Pipeline</code></summary>
 <dl>
 <dd>
 
@@ -743,7 +806,7 @@ Updates the supplied Pipeline fields. Omitted fields remain unchanged.
 <dd>
 
 ```typescript
-await client.pipeline.updatePipeline({
+await client.pipelines.updatePipeline({
     pipelineKey: "pipelineKey"
 });
 
@@ -769,7 +832,7 @@ await client.pipeline.updatePipeline({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -781,7 +844,7 @@ await client.pipeline.updatePipeline({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">deletePipeline</a>({ ...params }) -> Streak.OperationResponse</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">deletePipeline</a>({ ...params }) -> Streak.OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -808,7 +871,7 @@ Deletes an empty pipeline.
 <dd>
 
 ```typescript
-await client.pipeline.deletePipeline({
+await client.pipelines.deletePipeline({
     pipelineKey: "pipelineKey"
 });
 
@@ -826,7 +889,7 @@ await client.pipeline.deletePipeline({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2PipelinesPipelineKeyRequest` 
+**request:** `Streak.DeletePipelineRequest` 
     
 </dd>
 </dl>
@@ -834,7 +897,7 @@ await client.pipeline.deletePipeline({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -846,7 +909,7 @@ await client.pipeline.deletePipeline({
 </dl>
 </details>
 
-<details><summary><code>client.pipeline.<a href="/src/api/resources/pipeline/client/Client.ts">createPipelineField</a>({ ...params }) -> Streak.PipelineField</code></summary>
+<details><summary><code>client.pipelines.<a href="/src/api/resources/pipelines/client/Client.ts">createField</a>({ ...params }) -> Streak.PipelineField</code></summary>
 <dl>
 <dd>
 
@@ -873,7 +936,7 @@ Creates a custom field in a pipeline.
 <dd>
 
 ```typescript
-await client.pipeline.createPipelineField({
+await client.pipelines.createField({
     pipelineKey: "pipelineKey",
     body: {
         name: "name",
@@ -895,7 +958,7 @@ await client.pipeline.createPipelineField({
 <dl>
 <dd>
 
-**request:** `Streak.PostV2PipelinesPipelineKeyFieldsRequest` 
+**request:** `Streak.CreateFieldRequest` 
     
 </dd>
 </dl>
@@ -903,71 +966,7 @@ await client.pipeline.createPipelineField({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Search
-<details><summary><code>client.search.<a href="/src/api/resources/search/client/Client.ts">searchBoxesContactsAndOrganizations</a>({ ...params }) -> Streak.SearchResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Searches visible boxes, contacts, and organizations by query, or visible boxes by exact name. Exactly one of query or name must be provided.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.search.searchBoxesContactsAndOrganizations();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Streak.GetV1SearchRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `SearchClient.RequestOptions` 
+**requestOptions:** `PipelinesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -1035,7 +1034,7 @@ await client.users.getCurrentUser();
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">getUserByKey</a>({ ...params }) -> Streak.User</code></summary>
+<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">getUser</a>({ ...params }) -> Streak.User</code></summary>
 <dl>
 <dd>
 
@@ -1062,7 +1061,7 @@ Returns information about a specific user by their key
 <dd>
 
 ```typescript
-await client.users.getUserByKey({
+await client.users.getUser({
     userKey: "userKey"
 });
 
@@ -1080,7 +1079,7 @@ await client.users.getUserByKey({
 <dl>
 <dd>
 
-**request:** `Streak.GetV1UsersUserKeyRequest` 
+**request:** `Streak.GetUserRequest` 
     
 </dd>
 </dl>
@@ -1100,7 +1099,7 @@ await client.users.getUserByKey({
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">updateUserByKey</a>({ ...params }) -> Streak.User</code></summary>
+<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">updateUser</a>({ ...params }) -> Streak.User</code></summary>
 <dl>
 <dd>
 
@@ -1127,7 +1126,7 @@ Updates a specific user by their key
 <dd>
 
 ```typescript
-await client.users.updateUserByKey({
+await client.users.updateUser({
     userKey: "userKey"
 });
 
@@ -1165,7 +1164,7 @@ await client.users.updateUserByKey({
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">getAllUsersOnTeam</a>({ ...params }) -> Streak.UserListResponse</code></summary>
+<details><summary><code>client.users.<a href="/src/api/resources/users/client/Client.ts">getUsersOnTeam</a>({ ...params }) -> Streak.UserListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1192,7 +1191,7 @@ Returns all the users on a single team including archived users, payer only user
 <dd>
 
 ```typescript
-await client.users.getAllUsersOnTeam({
+await client.users.getUsersOnTeam({
     teamKey: "teamKey"
 });
 
@@ -1210,7 +1209,7 @@ await client.users.getAllUsersOnTeam({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TeamsTeamKeyUsersRequest` 
+**request:** `Streak.GetUsersOnTeamRequest` 
     
 </dd>
 </dl>
@@ -1231,7 +1230,7 @@ await client.users.getAllUsersOnTeam({
 </details>
 
 ## Comments
-<details><summary><code>client.comments.<a href="/src/api/resources/comments/client/Client.ts">listComments</a>({ ...params }) -> Streak.CommentListResponse</code></summary>
+<details><summary><code>client.comments.<a href="/src/api/resources/comments/client/Client.ts">getComments</a>({ ...params }) -> Streak.CommentListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1258,7 +1257,7 @@ Lists comments on a box
 <dd>
 
 ```typescript
-await client.comments.listComments({
+await client.comments.getComments({
     boxKey: "boxKey"
 });
 
@@ -1276,7 +1275,7 @@ await client.comments.listComments({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2BoxesBoxKeyCommentsRequest` 
+**request:** `Streak.GetCommentsRequest` 
     
 </dd>
 </dl>
@@ -1407,7 +1406,7 @@ await client.comments.getComment({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2CommentsCommentKeyRequest` 
+**request:** `Streak.GetCommentRequest` 
     
 </dd>
 </dl>
@@ -1537,7 +1536,7 @@ await client.comments.deleteComment({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2CommentsCommentKeyRequest` 
+**request:** `Streak.DeleteCommentRequest` 
     
 </dd>
 </dl>
@@ -1605,7 +1604,7 @@ await client.comments.reactToComment({
 <dl>
 <dd>
 
-**request:** `Streak.PostV2CommentsCommentKeyReactRequest` 
+**request:** `Streak.ReactToCommentRequest` 
     
 </dd>
 </dl>
@@ -1625,7 +1624,7 @@ await client.comments.reactToComment({
 </dl>
 </details>
 
-<details><summary><code>client.comments.<a href="/src/api/resources/comments/client/Client.ts">removeCommentReaction</a>({ ...params }) -> Streak.Comment</code></summary>
+<details><summary><code>client.comments.<a href="/src/api/resources/comments/client/Client.ts">unreactToComment</a>({ ...params }) -> Streak.Comment</code></summary>
 <dl>
 <dd>
 
@@ -1652,7 +1651,7 @@ Removes an emoji reaction from a comment
 <dd>
 
 ```typescript
-await client.comments.removeCommentReaction({
+await client.comments.unreactToComment({
     commentKey: "commentKey",
     body: {
         emoji: "emoji"
@@ -1673,7 +1672,7 @@ await client.comments.removeCommentReaction({
 <dl>
 <dd>
 
-**request:** `Streak.PostV2CommentsCommentKeyUnreactRequest` 
+**request:** `Streak.UnreactToCommentRequest` 
     
 </dd>
 </dl>
@@ -1694,7 +1693,7 @@ await client.comments.removeCommentReaction({
 </details>
 
 ## Meetings
-<details><summary><code>client.meetings.<a href="/src/api/resources/meetings/client/Client.ts">listMeetings</a>({ ...params }) -> Streak.MeetingListResponse</code></summary>
+<details><summary><code>client.meetings.<a href="/src/api/resources/meetings/client/Client.ts">getMeetings</a>({ ...params }) -> Streak.MeetingListResponse</code></summary>
 <dl>
 <dd>
 
@@ -1721,7 +1720,7 @@ Lists meetings and call logs on a box
 <dd>
 
 ```typescript
-await client.meetings.listMeetings({
+await client.meetings.getMeetings({
     boxKey: "boxKey"
 });
 
@@ -1739,7 +1738,7 @@ await client.meetings.listMeetings({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2BoxesBoxKeyMeetingsRequest` 
+**request:** `Streak.GetMeetingsRequest` 
     
 </dd>
 </dl>
@@ -1871,7 +1870,7 @@ await client.meetings.getMeeting({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2MeetingsMeetingKeyRequest` 
+**request:** `Streak.GetMeetingRequest` 
     
 </dd>
 </dl>
@@ -2001,7 +2000,7 @@ await client.meetings.deleteMeeting({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2MeetingsMeetingKeyRequest` 
+**request:** `Streak.DeleteMeetingRequest` 
     
 </dd>
 </dl>
@@ -2022,7 +2021,7 @@ await client.meetings.deleteMeeting({
 </details>
 
 ## Tasks
-<details><summary><code>client.tasks.<a href="/src/api/resources/tasks/client/Client.ts">listBoxTasks</a>({ ...params }) -> Streak.TaskListResponse</code></summary>
+<details><summary><code>client.tasks.<a href="/src/api/resources/tasks/client/Client.ts">getTasksForBox</a>({ ...params }) -> Streak.TaskListResponse</code></summary>
 <dl>
 <dd>
 
@@ -2049,7 +2048,7 @@ Lists tasks on a box, ordered by creation date.
 <dd>
 
 ```typescript
-await client.tasks.listBoxTasks({
+await client.tasks.getTasksForBox({
     boxKey: "boxKey"
 });
 
@@ -2067,7 +2066,7 @@ await client.tasks.listBoxTasks({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2BoxesBoxKeyTasksRequest` 
+**request:** `Streak.GetTasksForBoxRequest` 
     
 </dd>
 </dl>
@@ -2153,7 +2152,7 @@ await client.tasks.createTask({
 </dl>
 </details>
 
-<details><summary><code>client.tasks.<a href="/src/api/resources/tasks/client/Client.ts">listUpcomingTasks</a>({ ...params }) -> Streak.TaskListResponse</code></summary>
+<details><summary><code>client.tasks.<a href="/src/api/resources/tasks/client/Client.ts">getAssignedTasks</a>({ ...params }) -> Streak.TaskListResponse</code></summary>
 <dl>
 <dd>
 
@@ -2180,7 +2179,7 @@ Lists tasks across all pipelines and boxes. By default, returns incomplete tasks
 <dd>
 
 ```typescript
-await client.tasks.listUpcomingTasks();
+await client.tasks.getAssignedTasks();
 
 ```
 </dd>
@@ -2196,7 +2195,7 @@ await client.tasks.listUpcomingTasks();
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TasksRequest` 
+**request:** `Streak.GetAssignedTasksRequest` 
     
 </dd>
 </dl>
@@ -2261,7 +2260,7 @@ await client.tasks.getTask({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TasksTaskKeyRequest` 
+**request:** `Streak.GetTaskRequest` 
     
 </dd>
 </dl>
@@ -2391,7 +2390,7 @@ await client.tasks.deleteTask({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2TasksTaskKeyRequest` 
+**request:** `Streak.DeleteTaskRequest` 
     
 </dd>
 </dl>
@@ -2411,8 +2410,8 @@ await client.tasks.deleteTask({
 </dl>
 </details>
 
-## Contact
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">getContactsInBulk</a>({ ...params }) -> Streak.ContactKeyBatch</code></summary>
+## Contacts
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">getContacts</a>({ ...params }) -> Streak.ContactKeyBatch</code></summary>
 <dl>
 <dd>
 
@@ -2439,7 +2438,7 @@ Returns accessible contacts indexed by their requested keys. Missing and inacces
 <dd>
 
 ```typescript
-await client.contact.getContactsInBulk(["string"]);
+await client.contacts.getContacts(["string"]);
 
 ```
 </dd>
@@ -2463,7 +2462,7 @@ await client.contact.getContactsInBulk(["string"]);
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2475,7 +2474,7 @@ await client.contact.getContactsInBulk(["string"]);
 </dl>
 </details>
 
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">getContact</a>({ ...params }) -> Streak.Contact</code></summary>
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">getContact</a>({ ...params }) -> Streak.Contact</code></summary>
 <dl>
 <dd>
 
@@ -2502,7 +2501,7 @@ Returns an accessible contact by key.
 <dd>
 
 ```typescript
-await client.contact.getContact({
+await client.contacts.getContact({
     contactKey: "contactKey"
 });
 
@@ -2520,7 +2519,7 @@ await client.contact.getContact({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2ContactsContactKeyRequest` 
+**request:** `Streak.GetContactRequest` 
     
 </dd>
 </dl>
@@ -2528,7 +2527,7 @@ await client.contact.getContact({
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2540,7 +2539,7 @@ await client.contact.getContact({
 </dl>
 </details>
 
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">updateContact</a>({ ...params }) -> Streak.Contact</code></summary>
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">updateContact</a>({ ...params }) -> Streak.Contact</code></summary>
 <dl>
 <dd>
 
@@ -2567,7 +2566,7 @@ Applies supplied changes. Null or omitted fields remain unchanged.
 <dd>
 
 ```typescript
-await client.contact.updateContact({
+await client.contacts.updateContact({
     contactKey: "contactKey"
 });
 
@@ -2593,7 +2592,7 @@ await client.contact.updateContact({
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2605,7 +2604,7 @@ await client.contact.updateContact({
 </dl>
 </details>
 
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">deleteContact</a>({ ...params }) -> Streak.OperationResponse</code></summary>
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">deleteContact</a>({ ...params }) -> Streak.OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -2632,7 +2631,7 @@ Deletes a contact and schedules cleanup of its links. A missing contact returns 
 <dd>
 
 ```typescript
-await client.contact.deleteContact({
+await client.contacts.deleteContact({
     contactKey: "contactKey"
 });
 
@@ -2650,7 +2649,7 @@ await client.contact.deleteContact({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2ContactsContactKeyRequest` 
+**request:** `Streak.DeleteContactRequest` 
     
 </dd>
 </dl>
@@ -2658,7 +2657,7 @@ await client.contact.deleteContact({
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2670,7 +2669,7 @@ await client.contact.deleteContact({
 </dl>
 </details>
 
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">listContacts</a>({ ...params }) -> Streak.ContactPage</code></summary>
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">listContacts</a>({ ...params }) -> Streak.ContactPage</code></summary>
 <dl>
 <dd>
 
@@ -2697,7 +2696,7 @@ Lists contacts in stable order. Pass the returned cursor to continue; keep the s
 <dd>
 
 ```typescript
-await client.contact.listContacts({
+await client.contacts.listContacts({
     teamKey: "teamKey",
     after: 1646870400
 });
@@ -2716,7 +2715,7 @@ await client.contact.listContacts({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TeamsTeamKeyContactsRequest` 
+**request:** `Streak.ListContactsRequest` 
     
 </dd>
 </dl>
@@ -2724,7 +2723,7 @@ await client.contact.listContacts({
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2736,7 +2735,7 @@ await client.contact.listContacts({
 </dl>
 </details>
 
-<details><summary><code>client.contact.<a href="/src/api/resources/contact/client/Client.ts">createContact</a>({ ...params }) -> Streak.Contact</code></summary>
+<details><summary><code>client.contacts.<a href="/src/api/resources/contacts/client/Client.ts">createContact</a>({ ...params }) -> Streak.Contact</code></summary>
 <dl>
 <dd>
 
@@ -2763,7 +2762,7 @@ Creates a contact from its basic details. Links and custom fields require a subs
 <dd>
 
 ```typescript
-await client.contact.createContact({
+await client.contacts.createContact({
     teamKey: "teamKey"
 });
 
@@ -2789,7 +2788,7 @@ await client.contact.createContact({
 <dl>
 <dd>
 
-**requestOptions:** `ContactClient.RequestOptions` 
+**requestOptions:** `ContactsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2801,8 +2800,8 @@ await client.contact.createContact({
 </dl>
 </details>
 
-## Organization
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">getOrganizationsInABatch</a>({ ...params }) -> Record&lt;string, Streak.Organization&gt;</code></summary>
+## Organizations
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">getOrganizations</a>({ ...params }) -> Record&lt;string, Streak.Organization&gt;</code></summary>
 <dl>
 <dd>
 
@@ -2829,7 +2828,7 @@ Returns organizations keyed by their organization keys. Missing and inaccessible
 <dd>
 
 ```typescript
-await client.organization.getOrganizationsInABatch(["string"]);
+await client.organizations.getOrganizations(["string"]);
 
 ```
 </dd>
@@ -2853,7 +2852,7 @@ await client.organization.getOrganizationsInABatch(["string"]);
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2865,7 +2864,7 @@ await client.organization.getOrganizationsInABatch(["string"]);
 </dl>
 </details>
 
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">getAnOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">getOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
 <dl>
 <dd>
 
@@ -2892,7 +2891,7 @@ Returns an organization accessible to the current user, including custom fields 
 <dd>
 
 ```typescript
-await client.organization.getAnOrganization({
+await client.organizations.getOrganization({
     organizationKey: "organizationKey"
 });
 
@@ -2910,7 +2909,7 @@ await client.organization.getAnOrganization({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2OrganizationsOrganizationKeyRequest` 
+**request:** `Streak.GetOrganizationRequest` 
     
 </dd>
 </dl>
@@ -2918,7 +2917,7 @@ await client.organization.getAnOrganization({
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2930,7 +2929,7 @@ await client.organization.getAnOrganization({
 </dl>
 </details>
 
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">updateAnOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">updateOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
 <dl>
 <dd>
 
@@ -2957,7 +2956,7 @@ Updates an organization. Omitted and null properties are unchanged. Supplied lis
 <dd>
 
 ```typescript
-await client.organization.updateAnOrganization({
+await client.organizations.updateOrganization({
     organizationKey: "organizationKey"
 });
 
@@ -2983,7 +2982,7 @@ await client.organization.updateAnOrganization({
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -2995,7 +2994,7 @@ await client.organization.updateAnOrganization({
 </dl>
 </details>
 
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">deleteAnOrganization</a>({ ...params }) -> Streak.OperationResponse</code></summary>
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">deleteOrganization</a>({ ...params }) -> Streak.OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -3022,7 +3021,7 @@ Deletes an organization and schedules removal of its relationships and box links
 <dd>
 
 ```typescript
-await client.organization.deleteAnOrganization({
+await client.organizations.deleteOrganization({
     organizationKey: "organizationKey"
 });
 
@@ -3040,7 +3039,7 @@ await client.organization.deleteAnOrganization({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2OrganizationsOrganizationKeyRequest` 
+**request:** `Streak.DeleteOrganizationRequest` 
     
 </dd>
 </dl>
@@ -3048,7 +3047,7 @@ await client.organization.deleteAnOrganization({
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3060,7 +3059,7 @@ await client.organization.deleteAnOrganization({
 </dl>
 </details>
 
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">listOrganizations</a>({ ...params }) -> Streak.OrganizationPage</code></summary>
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">listOrganizations</a>({ ...params }) -> Streak.OrganizationPage</code></summary>
 <dl>
 <dd>
 
@@ -3087,7 +3086,7 @@ Returns organizations in a team, ordered by key. Pass the returned cursor to ret
 <dd>
 
 ```typescript
-await client.organization.listOrganizations({
+await client.organizations.listOrganizations({
     teamKey: "teamKey"
 });
 
@@ -3105,7 +3104,7 @@ await client.organization.listOrganizations({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TeamsTeamKeyOrganizationsRequest` 
+**request:** `Streak.ListOrganizationsRequest` 
     
 </dd>
 </dl>
@@ -3113,7 +3112,7 @@ await client.organization.listOrganizations({
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3125,7 +3124,7 @@ await client.organization.listOrganizations({
 </dl>
 </details>
 
-<details><summary><code>client.organization.<a href="/src/api/resources/organization/client/Client.ts">createAnOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
+<details><summary><code>client.organizations.<a href="/src/api/resources/organizations/client/Client.ts">createOrganization</a>({ ...params }) -> Streak.Organization</code></summary>
 <dl>
 <dd>
 
@@ -3152,7 +3151,7 @@ Creates an organization in a team. Available enrichment data may fill missing de
 <dd>
 
 ```typescript
-await client.organization.createAnOrganization({
+await client.organizations.createOrganization({
     teamKey: "teamKey"
 });
 
@@ -3178,7 +3177,7 @@ await client.organization.createAnOrganization({
 <dl>
 <dd>
 
-**requestOptions:** `OrganizationClient.RequestOptions` 
+**requestOptions:** `OrganizationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3190,8 +3189,8 @@ await client.organization.createAnOrganization({
 </dl>
 </details>
 
-## PipelineStage
-<details><summary><code>client.pipelineStage.<a href="/src/api/resources/pipelineStage/client/Client.ts">listStages</a>({ ...params }) -> Record&lt;string, Streak.PipelineStage&gt;</code></summary>
+## Pipeline Stages
+<details><summary><code>client.pipelineStages.<a href="/src/api/resources/pipelineStages/client/Client.ts">listStages</a>({ ...params }) -> Record&lt;string, Streak.PipelineStage&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3218,7 +3217,7 @@ Returns the pipeline's stages keyed by stage key.
 <dd>
 
 ```typescript
-await client.pipelineStage.listStages({
+await client.pipelineStages.listStages({
     pipelineKey: "pipelineKey"
 });
 
@@ -3236,7 +3235,7 @@ await client.pipelineStage.listStages({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2PipelinesPipelineKeyStagesRequest` 
+**request:** `Streak.ListStagesRequest` 
     
 </dd>
 </dl>
@@ -3244,7 +3243,7 @@ await client.pipelineStage.listStages({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineStageClient.RequestOptions` 
+**requestOptions:** `PipelineStagesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3256,7 +3255,7 @@ await client.pipelineStage.listStages({
 </dl>
 </details>
 
-<details><summary><code>client.pipelineStage.<a href="/src/api/resources/pipelineStage/client/Client.ts">createStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
+<details><summary><code>client.pipelineStages.<a href="/src/api/resources/pipelineStages/client/Client.ts">createStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -3283,7 +3282,7 @@ Creates a stage at the end of the pipeline's stage order.
 <dd>
 
 ```typescript
-await client.pipelineStage.createStage({
+await client.pipelineStages.createStage({
     pipelineKey: "pipelineKey",
     name: "name"
 });
@@ -3310,7 +3309,7 @@ await client.pipelineStage.createStage({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineStageClient.RequestOptions` 
+**requestOptions:** `PipelineStagesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3322,7 +3321,7 @@ await client.pipelineStage.createStage({
 </dl>
 </details>
 
-<details><summary><code>client.pipelineStage.<a href="/src/api/resources/pipelineStage/client/Client.ts">getStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
+<details><summary><code>client.pipelineStages.<a href="/src/api/resources/pipelineStages/client/Client.ts">getStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -3349,7 +3348,7 @@ Returns a stage in a pipeline.
 <dd>
 
 ```typescript
-await client.pipelineStage.getStage({
+await client.pipelineStages.getStage({
     pipelineKey: "pipelineKey",
     stageKey: "stageKey"
 });
@@ -3368,7 +3367,7 @@ await client.pipelineStage.getStage({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2PipelinesPipelineKeyStagesStageKeyRequest` 
+**request:** `Streak.GetStageRequest` 
     
 </dd>
 </dl>
@@ -3376,7 +3375,7 @@ await client.pipelineStage.getStage({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineStageClient.RequestOptions` 
+**requestOptions:** `PipelineStagesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3388,7 +3387,7 @@ await client.pipelineStage.getStage({
 </dl>
 </details>
 
-<details><summary><code>client.pipelineStage.<a href="/src/api/resources/pipelineStage/client/Client.ts">updateStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
+<details><summary><code>client.pipelineStages.<a href="/src/api/resources/pipelineStages/client/Client.ts">updateStage</a>({ ...params }) -> Streak.PipelineStage</code></summary>
 <dl>
 <dd>
 
@@ -3415,7 +3414,7 @@ Updates the supplied stage name or colors.
 <dd>
 
 ```typescript
-await client.pipelineStage.updateStage({
+await client.pipelineStages.updateStage({
     pipelineKey: "pipelineKey",
     stageKey: "stageKey"
 });
@@ -3442,7 +3441,7 @@ await client.pipelineStage.updateStage({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineStageClient.RequestOptions` 
+**requestOptions:** `PipelineStagesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3454,7 +3453,7 @@ await client.pipelineStage.updateStage({
 </dl>
 </details>
 
-<details><summary><code>client.pipelineStage.<a href="/src/api/resources/pipelineStage/client/Client.ts">deleteStage</a>({ ...params }) -> Streak.OperationResponse</code></summary>
+<details><summary><code>client.pipelineStages.<a href="/src/api/resources/pipelineStages/client/Client.ts">deleteStage</a>({ ...params }) -> Streak.OperationResponse</code></summary>
 <dl>
 <dd>
 
@@ -3481,7 +3480,7 @@ Deletes an empty stage. The final stage in a pipeline cannot be deleted.
 <dd>
 
 ```typescript
-await client.pipelineStage.deleteStage({
+await client.pipelineStages.deleteStage({
     pipelineKey: "pipelineKey",
     stageKey: "stageKey"
 });
@@ -3500,7 +3499,7 @@ await client.pipelineStage.deleteStage({
 <dl>
 <dd>
 
-**request:** `Streak.DeleteV2PipelinesPipelineKeyStagesStageKeyRequest` 
+**request:** `Streak.DeleteStageRequest` 
     
 </dd>
 </dl>
@@ -3508,7 +3507,7 @@ await client.pipelineStage.deleteStage({
 <dl>
 <dd>
 
-**requestOptions:** `PipelineStageClient.RequestOptions` 
+**requestOptions:** `PipelineStagesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3520,8 +3519,8 @@ await client.pipelineStage.deleteStage({
 </dl>
 </details>
 
-## Team
-<details><summary><code>client.team.<a href="/src/api/resources/team/client/Client.ts">createTeam</a>({ ...params }) -> Streak.Team</code></summary>
+## Teams
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">createTeam</a>({ ...params }) -> Streak.Team</code></summary>
 <dl>
 <dd>
 
@@ -3548,7 +3547,7 @@ Creates a team with an initial member roster.
 <dd>
 
 ```typescript
-await client.team.createTeam({
+await client.teams.createTeam({
     name: "name",
     members: [{}]
 });
@@ -3575,7 +3574,7 @@ await client.team.createTeam({
 <dl>
 <dd>
 
-**requestOptions:** `TeamClient.RequestOptions` 
+**requestOptions:** `TeamsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3587,7 +3586,7 @@ await client.team.createTeam({
 </dl>
 </details>
 
-<details><summary><code>client.team.<a href="/src/api/resources/team/client/Client.ts">getTeam</a>({ ...params }) -> Streak.Team</code></summary>
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">getTeam</a>({ ...params }) -> Streak.Team</code></summary>
 <dl>
 <dd>
 
@@ -3614,7 +3613,7 @@ Returns a team by key.
 <dd>
 
 ```typescript
-await client.team.getTeam({
+await client.teams.getTeam({
     teamKey: "teamKey"
 });
 
@@ -3632,7 +3631,7 @@ await client.team.getTeam({
 <dl>
 <dd>
 
-**request:** `Streak.GetV2TeamsTeamKeyRequest` 
+**request:** `Streak.GetTeamRequest` 
     
 </dd>
 </dl>
@@ -3640,7 +3639,7 @@ await client.team.getTeam({
 <dl>
 <dd>
 
-**requestOptions:** `TeamClient.RequestOptions` 
+**requestOptions:** `TeamsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3652,7 +3651,7 @@ await client.team.getTeam({
 </dl>
 </details>
 
-<details><summary><code>client.team.<a href="/src/api/resources/team/client/Client.ts">updateTeam</a>({ ...params }) -> Streak.Team</code></summary>
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">updateTeam</a>({ ...params }) -> Streak.Team</code></summary>
 <dl>
 <dd>
 
@@ -3679,7 +3678,7 @@ Updates a team by key. Omitted body fields are left unchanged.
 <dd>
 
 ```typescript
-await client.team.updateTeam({
+await client.teams.updateTeam({
     teamKey: "teamKey"
 });
 
@@ -3705,7 +3704,7 @@ await client.team.updateTeam({
 <dl>
 <dd>
 
-**requestOptions:** `TeamClient.RequestOptions` 
+**requestOptions:** `TeamsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -3717,7 +3716,7 @@ await client.team.updateTeam({
 </dl>
 </details>
 
-<details><summary><code>client.team.<a href="/src/api/resources/team/client/Client.ts">listCurrentUsersTeams</a>({ ...params }) -> Streak.TeamListResponse</code></summary>
+<details><summary><code>client.teams.<a href="/src/api/resources/teams/client/Client.ts">getCurrentUserTeams</a>({ ...params }) -> Streak.TeamListResponse</code></summary>
 <dl>
 <dd>
 
@@ -3744,7 +3743,7 @@ Lists the teams the current user belongs to, newest first.
 <dd>
 
 ```typescript
-await client.team.listCurrentUsersTeams();
+await client.teams.getCurrentUserTeams();
 
 ```
 </dd>
@@ -3760,7 +3759,7 @@ await client.team.listCurrentUsersTeams();
 <dl>
 <dd>
 
-**request:** `Streak.GetV2UsersMeTeamsRequest` 
+**request:** `Streak.GetCurrentUserTeamsRequest` 
     
 </dd>
 </dl>
@@ -3768,7 +3767,7 @@ await client.team.listCurrentUsersTeams();
 <dl>
 <dd>
 
-**requestOptions:** `TeamClient.RequestOptions` 
+**requestOptions:** `TeamsClient.RequestOptions` 
     
 </dd>
 </dl>

@@ -4,7 +4,7 @@ import { StreakClient } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("MeetingsClient", () => {
-    test("listMeetings", async () => {
+    test("getMeetings", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -36,7 +36,7 @@ describe("MeetingsClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.meetings.listMeetings({
+        const response = await client.meetings.getMeetings({
             boxKey: "boxKey",
         });
         expect(response).toEqual(rawResponseBody);

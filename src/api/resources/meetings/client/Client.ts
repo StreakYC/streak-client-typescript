@@ -16,6 +16,9 @@ export declare namespace MeetingsClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * Meeting and call log operations
+ */
 export class MeetingsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MeetingsClient.Options>;
 
@@ -26,26 +29,26 @@ export class MeetingsClient {
     /**
      * Lists meetings and call logs on a box
      *
-     * @param {Streak.GetV2BoxesBoxKeyMeetingsRequest} request
+     * @param {Streak.GetMeetingsRequest} request
      * @param {MeetingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.meetings.listMeetings({
+     *     await client.meetings.getMeetings({
      *         boxKey: "boxKey"
      *     })
      */
-    public listMeetings(
-        request: Streak.GetV2BoxesBoxKeyMeetingsRequest,
+    public getMeetings(
+        request: Streak.GetMeetingsRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.MeetingListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__listMeetings(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getMeetings(request, requestOptions));
     }
 
-    private async __listMeetings(
-        request: Streak.GetV2BoxesBoxKeyMeetingsRequest,
+    private async __getMeetings(
+        request: Streak.GetMeetingsRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.MeetingListResponse>> {
         const { boxKey, limit, page } = request;
@@ -165,7 +168,7 @@ export class MeetingsClient {
     /**
      * Returns a meeting or call log by key
      *
-     * @param {Streak.GetV2MeetingsMeetingKeyRequest} request
+     * @param {Streak.GetMeetingRequest} request
      * @param {MeetingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -177,14 +180,14 @@ export class MeetingsClient {
      *     })
      */
     public getMeeting(
-        request: Streak.GetV2MeetingsMeetingKeyRequest,
+        request: Streak.GetMeetingRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.Meeting> {
         return core.HttpResponsePromise.fromPromise(this.__getMeeting(request, requestOptions));
     }
 
     private async __getMeeting(
-        request: Streak.GetV2MeetingsMeetingKeyRequest,
+        request: Streak.GetMeetingRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.Meeting>> {
         const { meetingKey } = request;
@@ -294,7 +297,7 @@ export class MeetingsClient {
     /**
      * Deletes a meeting or call log by key
      *
-     * @param {Streak.DeleteV2MeetingsMeetingKeyRequest} request
+     * @param {Streak.DeleteMeetingRequest} request
      * @param {MeetingsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -306,14 +309,14 @@ export class MeetingsClient {
      *     })
      */
     public deleteMeeting(
-        request: Streak.DeleteV2MeetingsMeetingKeyRequest,
+        request: Streak.DeleteMeetingRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.OperationResponse> {
         return core.HttpResponsePromise.fromPromise(this.__deleteMeeting(request, requestOptions));
     }
 
     private async __deleteMeeting(
-        request: Streak.DeleteV2MeetingsMeetingKeyRequest,
+        request: Streak.DeleteMeetingRequest,
         requestOptions?: MeetingsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
         const { meetingKey } = request;

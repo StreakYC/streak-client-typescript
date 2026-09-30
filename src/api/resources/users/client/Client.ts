@@ -16,6 +16,9 @@ export declare namespace UsersClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * User management operations
+ */
 export class UsersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<UsersClient.Options>;
 
@@ -81,26 +84,26 @@ export class UsersClient {
     /**
      * Returns information about a specific user by their key
      *
-     * @param {Streak.GetV1UsersUserKeyRequest} request
+     * @param {Streak.GetUserRequest} request
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.users.getUserByKey({
+     *     await client.users.getUser({
      *         userKey: "userKey"
      *     })
      */
-    public getUserByKey(
-        request: Streak.GetV1UsersUserKeyRequest,
+    public getUser(
+        request: Streak.GetUserRequest,
         requestOptions?: UsersClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.User> {
-        return core.HttpResponsePromise.fromPromise(this.__getUserByKey(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getUser(request, requestOptions));
     }
 
-    private async __getUserByKey(
-        request: Streak.GetV1UsersUserKeyRequest,
+    private async __getUser(
+        request: Streak.GetUserRequest,
         requestOptions?: UsersClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.User>> {
         const { userKey } = request;
@@ -151,18 +154,18 @@ export class UsersClient {
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.users.updateUserByKey({
+     *     await client.users.updateUser({
      *         userKey: "userKey"
      *     })
      */
-    public updateUserByKey(
+    public updateUser(
         request: Streak.UserUpdateBody,
         requestOptions?: UsersClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.User> {
-        return core.HttpResponsePromise.fromPromise(this.__updateUserByKey(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__updateUser(request, requestOptions));
     }
 
-    private async __updateUserByKey(
+    private async __updateUser(
         request: Streak.UserUpdateBody,
         requestOptions?: UsersClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.User>> {
@@ -210,26 +213,26 @@ export class UsersClient {
     /**
      * Returns all the users on a single team including archived users, payer only users, agents, owners and regular members.
      *
-     * @param {Streak.GetV2TeamsTeamKeyUsersRequest} request
+     * @param {Streak.GetUsersOnTeamRequest} request
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
      * @throws {@link errors.StreakTimeoutError}
      *
      * @example
-     *     await client.users.getAllUsersOnTeam({
+     *     await client.users.getUsersOnTeam({
      *         teamKey: "teamKey"
      *     })
      */
-    public getAllUsersOnTeam(
-        request: Streak.GetV2TeamsTeamKeyUsersRequest,
+    public getUsersOnTeam(
+        request: Streak.GetUsersOnTeamRequest,
         requestOptions?: UsersClient.RequestOptions,
     ): core.HttpResponsePromise<Streak.UserListResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getAllUsersOnTeam(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getUsersOnTeam(request, requestOptions));
     }
 
-    private async __getAllUsersOnTeam(
-        request: Streak.GetV2TeamsTeamKeyUsersRequest,
+    private async __getUsersOnTeam(
+        request: Streak.GetUsersOnTeamRequest,
         requestOptions?: UsersClient.RequestOptions,
     ): Promise<core.WithRawResponse<Streak.UserListResponse>> {
         const { teamKey } = request;

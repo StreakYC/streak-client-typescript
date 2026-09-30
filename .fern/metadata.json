@@ -1,15 +1,15 @@
 {
-    "cliVersion": "5.105.1",
+    "cliVersion": "5.140.0",
     "generatorName": "fernapi/fern-typescript-sdk",
-    "generatorVersion": "3.88.3",
+    "generatorVersion": "3.98.0",
     "generatorConfig": {
         "namespaceExport": "Streak",
         "packageJson": {
             "license": "(MIT OR Apache-2.0)"
         }
     },
-    "originGitCommit": "83b698bb0ec5a5594bc14512fc26ffece94f7df4",
-    "originGitCommitIsDirty": true,
+    "originGitCommit": "99561f9f896e1035d6c5affa0457d21b5fbf5133",
+    "originGitCommitIsDirty": false,
     "invokedBy": "manual",
-    "sdkVersion": "0.8.1"
+    "sdkVersion": "0.8.2"
 }

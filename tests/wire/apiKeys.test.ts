@@ -4,7 +4,7 @@ import { StreakClient } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("ApiKeysClient", () => {
-    test("listApiKeys", async () => {
+    test("getApiKeys", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
@@ -21,7 +21,7 @@ describe("ApiKeysClient", () => {
 
         server.mockEndpoint().get("/v1/apikeys").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
-        const response = await client.apiKeys.listApiKeys();
+        const response = await client.apiKeys.getApiKeys();
         expect(response).toEqual(rawResponseBody);
     });
 

@@ -15,6 +15,9 @@ export declare namespace BoxesClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * Box operations
+ */
 export class BoxesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BoxesClient.Options>;
 
@@ -25,7 +28,7 @@ export class BoxesClient {
     /**
      * Returns the box as one markdown document: an overview, its columns, contacts, organizations, linked boxes, tasks and pipeline, followed by its timeline. Every timestamp is ISO-8601 UTC. The document's structure is best-effort and may change; use the JSON endpoints for a stable contract.
      *
-     * @param {Streak.GetV1BoxesBoxKeyMdRequest} request
+     * @param {Streak.GetBoxMarkdownRequest} request
      * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link errors.StreakError}
@@ -37,14 +40,14 @@ export class BoxesClient {
      *     })
      */
     public getBoxMarkdown(
-        request: Streak.GetV1BoxesBoxKeyMdRequest,
+        request: Streak.GetBoxMarkdownRequest,
         requestOptions?: BoxesClient.RequestOptions,
     ): core.HttpResponsePromise<string> {
         return core.HttpResponsePromise.fromPromise(this.__getBoxMarkdown(request, requestOptions));
     }
 
     private async __getBoxMarkdown(
-        request: Streak.GetV1BoxesBoxKeyMdRequest,
+        request: Streak.GetBoxMarkdownRequest,
         requestOptions?: BoxesClient.RequestOptions,
     ): Promise<core.WithRawResponse<string>> {
         const { boxKey, maxTokens } = request;
