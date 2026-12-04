@@ -16,6 +16,7 @@ describe("UsersClient", () => {
             lastSeenTimestamp: 1646870400000,
             googleProfileId: "googleProfileId",
             googleProfilePhotoUrl: "googleProfilePhotoUrl",
+            avatarIcon: { icon: "smart_toy", foregroundColor: "foregroundColor", backgroundColor: "backgroundColor" },
             googleProfileLink: "googleProfileLink",
             googleProfileFullName: "googleProfileFullName",
             googleProfileFirstName: "googleProfileFirstName",
@@ -51,6 +52,7 @@ describe("UsersClient", () => {
             lastSeenTimestamp: 1646870400000,
             googleProfileId: "googleProfileId",
             googleProfilePhotoUrl: "googleProfilePhotoUrl",
+            avatarIcon: { icon: "smart_toy", foregroundColor: "foregroundColor", backgroundColor: "backgroundColor" },
             googleProfileLink: "googleProfileLink",
             googleProfileFullName: "googleProfileFullName",
             googleProfileFirstName: "googleProfileFirstName",
@@ -88,6 +90,7 @@ describe("UsersClient", () => {
             lastSeenTimestamp: 1646870400000,
             googleProfileId: "googleProfileId",
             googleProfilePhotoUrl: "googleProfilePhotoUrl",
+            avatarIcon: { icon: "smart_toy", foregroundColor: "foregroundColor", backgroundColor: "backgroundColor" },
             googleProfileLink: "googleProfileLink",
             googleProfileFullName: "googleProfileFullName",
             googleProfileFirstName: "googleProfileFirstName",
@@ -135,6 +138,11 @@ describe("UsersClient", () => {
                     lastSeenTimestamp: 1646870400000,
                     googleProfileId: "googleProfileId",
                     googleProfilePhotoUrl: "googleProfilePhotoUrl",
+                    avatarIcon: {
+                        icon: "smart_toy",
+                        foregroundColor: "foregroundColor",
+                        backgroundColor: "backgroundColor",
+                    },
                     googleProfileLink: "googleProfileLink",
                     googleProfileFullName: "googleProfileFullName",
                     googleProfileFirstName: "googleProfileFirstName",
@@ -152,6 +160,7 @@ describe("UsersClient", () => {
                     key: "key",
                 },
             ],
+            cursor: "cursor",
         };
 
         server
@@ -165,6 +174,89 @@ describe("UsersClient", () => {
         const response = await client.users.getUsersOnTeam({
             teamKey: "teamKey",
         });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getUserSettings", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            streakIt: true,
+            listIndicatorType: ["pipeline"],
+            pixelTrackingDefaultOn: true,
+            snippetAutoComplete: true,
+            pipelineShared: ["email"],
+            followedBox: true,
+            followedBoxStageChange: ["email"],
+            followedBoxNewComment: ["email"],
+            followedAssignedToMe: ["email"],
+            followedAssignedToSelf: ["email"],
+            followedBoxDataChange: ["email"],
+            anyBox: true,
+            anyBoxStageChange: ["email"],
+            anyBoxNewComment: ["email"],
+            anyBoxDataChange: ["email"],
+            newBox: ["email"],
+            tasks: ["email"],
+            tasksCompleted: ["email"],
+            meetings: ["email"],
+            importJobStatus: ["email"],
+            firstTrackedThreadRead: ["email"],
+            firstTrackedThreadClick: ["email"],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/users/me/settings")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.users.getUserSettings();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateUserSettings", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            streakIt: true,
+            listIndicatorType: ["pipeline"],
+            pixelTrackingDefaultOn: true,
+            snippetAutoComplete: true,
+            pipelineShared: ["email"],
+            followedBox: true,
+            followedBoxStageChange: ["email"],
+            followedBoxNewComment: ["email"],
+            followedAssignedToMe: ["email"],
+            followedAssignedToSelf: ["email"],
+            followedBoxDataChange: ["email"],
+            anyBox: true,
+            anyBoxStageChange: ["email"],
+            anyBoxNewComment: ["email"],
+            anyBoxDataChange: ["email"],
+            newBox: ["email"],
+            tasks: ["email"],
+            tasksCompleted: ["email"],
+            meetings: ["email"],
+            importJobStatus: ["email"],
+            firstTrackedThreadRead: ["email"],
+            firstTrackedThreadClick: ["email"],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/users/me/settings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.users.updateUserSettings();
         expect(response).toEqual(rawResponseBody);
     });
 });

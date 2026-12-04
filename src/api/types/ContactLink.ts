@@ -7,7 +7,7 @@ export interface ContactLink {
     /** Key for the linked contact. */
     key: string;
     /** Whether Streak linked this record automatically. */
-    isMagicLinked?: boolean | undefined;
+    isMagicLinked: boolean;
     /** Time the relationship was created, in epoch milliseconds. */
     creationTimestamp?: (number | null) | undefined;
 }

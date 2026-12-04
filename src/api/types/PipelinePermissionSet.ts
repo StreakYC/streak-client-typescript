@@ -6,5 +6,5 @@ export interface PipelinePermissionSet {
     /** Permissions granted by this set. */
     permissions: Streak.PipelinePermission[];
     /** Whether users may be assigned this permission set. */
-    userAssignable?: boolean | undefined;
+    userAssignable: boolean;
 }

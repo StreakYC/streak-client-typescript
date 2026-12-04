@@ -1,6 +1,6 @@
 {
     "name": "@streakyc/streak",
-    "version": "0.8.2",
+    "version": "0.8.3",
     "private": false,
     "repository": {
         "type": "git",
@@ -121,6 +121,17 @@
             },
             "default": "./dist/cjs/api/resources/organizations/exports.js"
         },
+        "./snippets": {
+            "import": {
+                "types": "./dist/esm/api/resources/snippets/exports.d.mts",
+                "default": "./dist/esm/api/resources/snippets/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/snippets/exports.d.ts",
+                "default": "./dist/cjs/api/resources/snippets/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/snippets/exports.js"
+        },
         "./pipelineStages": {
             "import": {
                 "types": "./dist/esm/api/resources/pipelineStages/exports.d.mts",
@@ -131,6 +142,17 @@
                 "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
             },
             "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
+        },
+        "./webhooks": {
+            "import": {
+                "types": "./dist/esm/api/resources/webhooks/exports.d.mts",
+                "default": "./dist/esm/api/resources/webhooks/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/webhooks/exports.d.ts",
+                "default": "./dist/cjs/api/resources/webhooks/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/webhooks/exports.js"
         },
         "./teams": {
             "import": {

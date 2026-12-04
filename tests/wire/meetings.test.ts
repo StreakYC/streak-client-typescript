@@ -26,6 +26,7 @@ describe("MeetingsClient", () => {
                     lastSavedTimestamp: 1646870400000,
                 },
             ],
+            cursor: "cursor",
         };
 
         server

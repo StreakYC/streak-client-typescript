@@ -2,6 +2,9 @@
 
 import type * as Streak from "../index.js";
 
+/**
+ * A call log or meeting note attached to a box.
+ */
 export interface Meeting {
     /** Key for this meeting. */
     key: string;
@@ -12,7 +15,7 @@ export interface Meeting {
     /** Key for the user who created this meeting. */
     creatorKey: string;
     /** Whether this meeting is a draft. */
-    isDraft?: boolean | undefined;
+    isDraft: boolean;
     /** Task keys associated with this meeting. */
     taskKeys: string[];
     /** Timestamp when this meeting was created, in epoch milliseconds. */
@@ -22,7 +25,7 @@ export interface Meeting {
     /** Meeting start timestamp, in epoch milliseconds. */
     startTimestamp: number;
     /** Meeting duration in milliseconds. */
-    duration?: number | undefined;
+    duration: number;
     /** Meeting notes. */
     notes: string;
     /** Timestamp when this meeting was last persisted, in epoch milliseconds. */

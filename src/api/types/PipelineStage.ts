@@ -10,7 +10,7 @@ export interface PipelineStage {
     /** Stage color. */
     color: Streak.PipelineStageColor;
     /** Whether the color is inherited from the pipeline theme. */
-    isColorFromTheme?: boolean | undefined;
+    isColorFromTheme: boolean;
     /** Number of boxes currently in this stage. */
-    boxCount?: number | undefined;
+    boxCount: number;
 }

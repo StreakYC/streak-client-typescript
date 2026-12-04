@@ -7,7 +7,7 @@ export interface OrganizationLink {
     /** Stable key for the linked organization. */
     key: string;
     /** Whether Streak linked this record automatically. */
-    isMagicLinked?: boolean | undefined;
+    isMagicLinked: boolean;
     /** Time the relationship was created, in epoch milliseconds. */
     creationTimestamp?: (number | null) | undefined;
 }

@@ -43,14 +43,14 @@ export class MeetingsClient {
     public getMeetings(
         request: Streak.GetMeetingsRequest,
         requestOptions?: MeetingsClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.MeetingListResponse> {
+    ): core.HttpResponsePromise<Streak.MeetingListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getMeetings(request, requestOptions));
     }
 
     private async __getMeetings(
         request: Streak.GetMeetingsRequest,
         requestOptions?: MeetingsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.MeetingListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.MeetingListResponseWithPaging>> {
         const { boxKey, limit, page } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
@@ -83,7 +83,7 @@ export class MeetingsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.MeetingListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.MeetingListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

@@ -12,7 +12,7 @@ export interface ListContactsRequest {
     teamKey: string;
     /** Include contacts last saved at or after this epoch-seconds timestamp. */
     after?: number;
-    /** Cursor returned by the previous response. Omit or leave blank to start from the beginning. */
+    /** Cursor returned by the previous response. Omit or leave empty to start from the beginning. */
     cursor?: string;
     /** Maximum number of results to return. Defaults to 100. Values above 1000 are capped. */
     limit?: number;

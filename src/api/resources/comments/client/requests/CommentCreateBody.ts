@@ -19,4 +19,6 @@ export interface CommentCreateBody {
     parent?: string | null;
     /** Whether to scan the comment text for unstructured @mentions of users display name, first name or email address. */
     searchForAtMentions?: boolean | null;
+    /** When true, disables notifications to following and assigned users of the box, only users explicitly @mentioned in this comment are notified. */
+    disableNotifications?: boolean;
 }

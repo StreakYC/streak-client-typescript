@@ -9,7 +9,7 @@ describe("StreakClient", () => {
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
-            results: { boxes: [{ boxKey: "boxKey" }], contacts: [{}], orgs: [{}] },
+            results: { boxes: [{ boxKey: "boxKey", lastUpdatedTimestamp: 1000000 }], contacts: [{}], orgs: [{}] },
             query: "query",
             page: 1,
         };

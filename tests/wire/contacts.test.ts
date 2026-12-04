@@ -32,8 +32,8 @@ describe("ContactsClient", () => {
                 versionTimestamp: 1646870400000,
                 lastSavedTimestamp: 1646870400000,
                 lastEnrichmentTimestamp: 1646870400000,
-                contactLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
-                orgLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
+                contactLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
+                orgLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
                 fields: { key: "value" },
             },
         };
@@ -193,8 +193,8 @@ describe("ContactsClient", () => {
                     versionTimestamp: 1646870400000,
                     lastSavedTimestamp: 1646870400000,
                     lastEnrichmentTimestamp: 1646870400000,
-                    contactLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
-                    orgLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
+                    contactLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
+                    orgLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
                     fields: { key: "value" },
                 },
             ],
@@ -259,6 +259,183 @@ describe("ContactsClient", () => {
 
         const response = await client.contacts.createContact({
             teamKey: "teamKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listContactFields", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            key: {
+                name: "name",
+                key: "key",
+                type: "TEXT_INPUT",
+                defaultValue: "defaultValue",
+                lastDefaultValueUpdatedTimestamp: 1646870400000,
+                lastUpdatedTimestamp: 1646870400000,
+                dropdownSettings: { items: [{ key: "key", name: "name" }] },
+                tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/teams/teamKey/contacts/fields")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.listContactFields({
+            teamKey: "teamKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("createContactField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { name: "name", type: "TEXT_INPUT" };
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/contacts/fields")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.createContactField({
+            teamKey: "teamKey",
+            body: {
+                name: "name",
+                type: "TEXT_INPUT",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getContactField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/teams/teamKey/contacts/fields/fieldKey")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.getContactField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateContactField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { name: "name", type: "TEXT_INPUT" };
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/contacts/fields/fieldKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.updateContactField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+            body: {
+                name: "name",
+                type: "TEXT_INPUT",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("deleteContactField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { success: true, message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/teams/teamKey/contacts/fields/fieldKey")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.deleteContactField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateContactFieldValue", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { value: "value" };
+        const rawResponseBody = { success: true, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/contacts/contactKey/fields/fieldKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.contacts.updateContactFieldValue({
+            teamKey: "teamKey",
+            contactKey: "contactKey",
+            fieldKey: "fieldKey",
+            body: {
+                value: "value",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });

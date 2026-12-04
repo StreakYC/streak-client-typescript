@@ -17,11 +17,11 @@ export interface Team {
     /** Display name for the team. */
     name: string;
     /** Whether sharing outside the team is restricted. */
-    sharingRestrictedToTeam?: boolean | undefined;
+    sharingRestrictedToTeam: boolean;
     /** Whether requests to join the team are approved automatically. */
-    automaticallyApproveJoinRequests?: boolean | undefined;
+    automaticallyApproveJoinRequests: boolean;
     /** Whether invoice emails are sent automatically for this team. */
-    automaticallySendInvoiceEmails?: boolean | undefined;
+    automaticallySendInvoiceEmails: boolean;
     /** Additional email addresses that receive team invoices. */
     emailsToSendInvoiceTo: string[];
     /** Key for the user who administers billing for this team. */

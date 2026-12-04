@@ -43,14 +43,14 @@ export class CommentsClient {
     public getComments(
         request: Streak.GetCommentsRequest,
         requestOptions?: CommentsClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.CommentListResponse> {
+    ): core.HttpResponsePromise<Streak.CommentListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getComments(request, requestOptions));
     }
 
     private async __getComments(
         request: Streak.GetCommentsRequest,
         requestOptions?: CommentsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.CommentListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.CommentListResponseWithPaging>> {
         const { boxKey } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -75,7 +75,7 @@ export class CommentsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.CommentListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.CommentListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

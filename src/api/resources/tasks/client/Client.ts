@@ -44,14 +44,14 @@ export class TasksClient {
     public getTasksForBox(
         request: Streak.GetTasksForBoxRequest,
         requestOptions?: TasksClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.TaskListResponse> {
+    ): core.HttpResponsePromise<Streak.TaskListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getTasksForBox(request, requestOptions));
     }
 
     private async __getTasksForBox(
         request: Streak.GetTasksForBoxRequest,
         requestOptions?: TasksClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.TaskListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.TaskListResponseWithPaging>> {
         const { boxKey, limit, page } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
@@ -84,7 +84,7 @@ export class TasksClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.TaskListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.TaskListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -180,14 +180,14 @@ export class TasksClient {
     public getAssignedTasks(
         request: Streak.GetAssignedTasksRequest = {},
         requestOptions?: TasksClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.TaskListResponse> {
+    ): core.HttpResponsePromise<Streak.TaskListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getAssignedTasks(request, requestOptions));
     }
 
     private async __getAssignedTasks(
         request: Streak.GetAssignedTasksRequest = {},
         requestOptions?: TasksClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.TaskListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.TaskListResponseWithPaging>> {
         const { direction, includeCompleted, limit, pipelineKey, sortOrder, userKeys } = request;
         const _queryParams: Record<string, unknown> = {
             direction,
@@ -224,7 +224,7 @@ export class TasksClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.TaskListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.TaskListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

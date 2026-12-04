@@ -326,14 +326,14 @@ export class PipelinesClient {
     public listPipelines(
         request: Streak.ListPipelinesRequest = {},
         requestOptions?: PipelinesClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.PipelineListResponse> {
+    ): core.HttpResponsePromise<Streak.PipelineListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__listPipelines(request, requestOptions));
     }
 
     private async __listPipelines(
         request: Streak.ListPipelinesRequest = {},
         requestOptions?: PipelinesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.PipelineListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.PipelineListResponseWithPaging>> {
         const { sortBy, limit, page } = request;
         const _queryParams: Record<string, unknown> = {
             sortBy,
@@ -367,7 +367,10 @@ export class PipelinesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.PipelineListResponse, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Streak.PipelineListResponseWithPaging,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

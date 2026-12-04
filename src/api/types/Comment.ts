@@ -2,6 +2,9 @@
 
 import type * as Streak from "../index.js";
 
+/**
+ * A comment or reply attached to a box.
+ */
 export interface Comment {
     /** Key for this comment. */
     key: string;
@@ -18,11 +21,13 @@ export interface Comment {
     /** Comment text. */
     message?: (string | null) | undefined;
     /** User mentions found in the comment text. */
-    mentions?: (Streak.CommentMention[] | null) | undefined;
+    mentions: Streak.CommentMention[];
     /** Key for the parent comment, when this comment is a reply. */
     parent?: (string | null) | undefined;
     /** Keys for this comment's direct replies. */
-    children?: (string[] | null) | undefined;
+    children: string[];
+    /** Individual emoji reactions, in their stored order. */
+    reactions: Streak.CommentReaction[];
     /** Emoji reactions grouped by emoji. */
     reactionSummary: Streak.CommentReactionSummary[];
     /** Timestamp when the comment was last persisted, in epoch milliseconds. */

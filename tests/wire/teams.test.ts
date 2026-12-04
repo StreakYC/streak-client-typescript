@@ -37,7 +37,7 @@ describe("TeamsClient", () => {
             contactOrgListPermissions: {
                 key: {
                     defaultPermissionSetName: "defaultPermissionSetName",
-                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName" }],
+                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName", isReadOnly: true }],
                 },
             },
             contactSettings: {
@@ -113,7 +113,7 @@ describe("TeamsClient", () => {
             contactOrgListPermissions: {
                 key: {
                     defaultPermissionSetName: "defaultPermissionSetName",
-                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName" }],
+                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName", isReadOnly: true }],
                 },
             },
             contactSettings: {
@@ -181,7 +181,7 @@ describe("TeamsClient", () => {
             contactOrgListPermissions: {
                 key: {
                     defaultPermissionSetName: "defaultPermissionSetName",
-                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName" }],
+                    aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName", isReadOnly: true }],
                 },
             },
             contactSettings: {
@@ -251,7 +251,11 @@ describe("TeamsClient", () => {
                     billingAdmin: "billingAdmin",
                     lastSavedTimestamp: 1646870400000,
                     contactOrgListPermissions: {
-                        key: { aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName" }] },
+                        key: {
+                            aclEntries: [
+                                { userKey: "userKey", permissionSetName: "permissionSetName", isReadOnly: true },
+                            ],
+                        },
                     },
                     contactSettings: {
                         fields: {
@@ -277,6 +281,7 @@ describe("TeamsClient", () => {
                     },
                 },
             ],
+            cursor: "cursor",
         };
 
         server.mockEndpoint().get("/v2/users/me/teams").respondWith().statusCode(200).jsonBody(rawResponseBody).build();

@@ -31,8 +31,8 @@ describe("OrganizationsClient", () => {
                 versionTimestamp: 1646870400000,
                 lastSavedTimestamp: 1646870400000,
                 lastEnrichmentTimestamp: 1646870400000,
-                contactLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
-                orgLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
+                contactLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
+                orgLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
                 fields: { key: "value" },
             },
         };
@@ -189,8 +189,8 @@ describe("OrganizationsClient", () => {
                     versionTimestamp: 1646870400000,
                     lastSavedTimestamp: 1646870400000,
                     lastEnrichmentTimestamp: 1646870400000,
-                    contactLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
-                    orgLinks: [{ key: "key", creationTimestamp: 1646870400000 }],
+                    contactLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
+                    orgLinks: [{ key: "key", isMagicLinked: true, creationTimestamp: 1646870400000 }],
                     fields: { key: "value" },
                 },
             ],
@@ -253,6 +253,183 @@ describe("OrganizationsClient", () => {
 
         const response = await client.organizations.createOrganization({
             teamKey: "teamKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listOrganizationFields", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            key: {
+                name: "name",
+                key: "key",
+                type: "TEXT_INPUT",
+                defaultValue: "defaultValue",
+                lastDefaultValueUpdatedTimestamp: 1646870400000,
+                lastUpdatedTimestamp: 1646870400000,
+                dropdownSettings: { items: [{ key: "key", name: "name" }] },
+                tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/teams/teamKey/organizations/fields")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.listOrganizationFields({
+            teamKey: "teamKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("createOrganizationField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { name: "name", type: "TEXT_INPUT" };
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/organizations/fields")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.createOrganizationField({
+            teamKey: "teamKey",
+            body: {
+                name: "name",
+                type: "TEXT_INPUT",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getOrganizationField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/v2/teams/teamKey/organizations/fields/fieldKey")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.getOrganizationField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateOrganizationField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { name: "name", type: "TEXT_INPUT" };
+        const rawResponseBody = {
+            name: "name",
+            key: "key",
+            type: "TEXT_INPUT",
+            defaultValue: "defaultValue",
+            lastDefaultValueUpdatedTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            dropdownSettings: { items: [{ key: "key", name: "name" }] },
+            tagSettings: { tags: [{ key: "key", tag: "tag" }] },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/organizations/fields/fieldKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.updateOrganizationField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+            body: {
+                name: "name",
+                type: "TEXT_INPUT",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("deleteOrganizationField", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { success: true, message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/v2/teams/teamKey/organizations/fields/fieldKey")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.deleteOrganizationField({
+            teamKey: "teamKey",
+            fieldKey: "fieldKey",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateOrganizationFieldValue", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { value: "value" };
+        const rawResponseBody = { success: true, message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/organizations/organizationKey/fields/fieldKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.organizations.updateOrganizationFieldValue({
+            teamKey: "teamKey",
+            organizationKey: "organizationKey",
+            fieldKey: "fieldKey",
+            body: {
+                value: "value",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });

@@ -4,5 +4,7 @@ export const ActivitySourceType = {
     Human: "HUMAN",
     SystemOnboarding: "SYSTEM_ONBOARDING",
     AiPipelineCreator: "AI_PIPELINE_CREATOR",
+    Template: "TEMPLATE",
+    EmailAi: "EMAIL_AI",
 } as const;
 export type ActivitySourceType = (typeof ActivitySourceType)[keyof typeof ActivitySourceType];

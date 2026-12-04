@@ -2,11 +2,14 @@
 
 import type * as Streak from "../index.js";
 
+/**
+ * Comment reactions grouped by emoji.
+ */
 export interface CommentReactionSummary {
     /** Emoji used for this reaction group. */
     emoji: string;
     /** Number of users who reacted with this emoji. */
-    count?: number | undefined;
-    /** Users who reacted with this emoji, ordered by oldest reaction first. */
+    count: number;
+    /** Users who reacted with this emoji, ordered by oldest reaction first. A missing user is represented by their key only. */
     users: Streak.UserBrief[];
 }

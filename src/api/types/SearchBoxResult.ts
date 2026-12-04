@@ -9,7 +9,7 @@ export interface SearchBoxResult {
     /** Box name. */
     name?: (string | null) | undefined;
     /** Timestamp when the box was last updated, in epoch milliseconds. */
-    lastUpdatedTimestamp?: number | undefined;
+    lastUpdatedTimestamp: number;
     /** User keys assigned to the box. */
     assignedToKeys?: (string[] | null) | undefined;
     /** Current stage key for the box. */

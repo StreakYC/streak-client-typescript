@@ -11,5 +11,5 @@ export interface SearchResponse {
     /** The query string used for full-text searches. Null when searching by exact box name. */
     query?: (string | null) | undefined;
     /** Zero-based page number returned by the search. */
-    page?: number | undefined;
+    page: number;
 }

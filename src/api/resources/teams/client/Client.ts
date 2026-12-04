@@ -236,14 +236,14 @@ export class TeamsClient {
     public getCurrentUserTeams(
         request: Streak.GetCurrentUserTeamsRequest = {},
         requestOptions?: TeamsClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.TeamListResponse> {
+    ): core.HttpResponsePromise<Streak.TeamListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getCurrentUserTeams(request, requestOptions));
     }
 
     private async __getCurrentUserTeams(
         request: Streak.GetCurrentUserTeamsRequest = {},
         requestOptions?: TeamsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.TeamListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.TeamListResponseWithPaging>> {
         const { limit, page } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
@@ -276,7 +276,7 @@ export class TeamsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.TeamListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.TeamListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

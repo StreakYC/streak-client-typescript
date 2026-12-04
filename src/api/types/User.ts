@@ -17,6 +17,8 @@ export interface User {
     googleProfileId?: (string | null) | undefined;
     /** URL of the user's Google profile photo, when available. */
     googleProfilePhotoUrl?: (string | null) | undefined;
+    /** Avatar icon shown instead of a photo. Currently always present for agents; absent for humans. */
+    avatarIcon?: (Streak.ColoredIcon | null) | undefined;
     /** URL of the user's Google profile, when available. */
     googleProfileLink?: (string | null) | undefined;
     /** Full display name from the user's Google profile. */
@@ -30,11 +32,11 @@ export interface User {
     /** Type of Streak user account, such as a human user or an agent user. */
     userType: Streak.UserType;
     /** Whether security report emails are enabled for the user's team pipelines. */
-    securityReportOnTeamsPipelines?: boolean | undefined;
+    securityReportOnTeamsPipelines: boolean;
     /** Whether external sharing is restricted on the user's team pipelines. */
-    externalSharingRestrictionOnTeamsPipelines?: boolean | undefined;
+    externalSharingRestrictionOnTeamsPipelines: boolean;
     /** Whether invoice emails should be sent automatically for the user's billing context. */
-    automaticallySendInvoiceEmails?: boolean | undefined;
+    automaticallySendInvoiceEmails: boolean;
     /** Additional email addresses that should receive invoice emails. */
     emailsToSendInvoiceTo?: (string[] | null) | undefined;
     /** Customer-provided invoice data to include with billing records. */
@@ -42,7 +44,7 @@ export interface User {
     /** Timestamp when the user first completed OAuth, in epoch milliseconds. */
     firstOauthTimestamp?: (number | null) | undefined;
     /** Whether the user wants to receive task digest emails. */
-    wantsTaskDigestEmail?: boolean | undefined;
+    wantsTaskDigestEmail: boolean;
     /** Display name Streak uses for the user in UI surfaces. */
     displayName: string;
     /** Key for this user. */

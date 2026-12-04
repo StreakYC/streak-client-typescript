@@ -150,6 +150,8 @@ describe("PipelinesClient", () => {
                             key: "key",
                             name: "name",
                             color: { foregroundColor: "foregroundColor", backgroundColor: "backgroundColor" },
+                            isColorFromTheme: true,
+                            boxCount: 1,
                         },
                     },
                     stageOrder: ["stageOrder"],
@@ -158,7 +160,10 @@ describe("PipelinesClient", () => {
                     lastUpdatedTimestamp: 1646870400000,
                     formulasLastUpdatedTimestamp: 1646870400000,
                     customPermissionSets: {
-                        key: { permissions: [{ entityType: "entityType", action: "GET", conditionalCheck: "NONE" }] },
+                        key: {
+                            permissions: [{ entityType: "entityType", action: "GET", conditionalCheck: "NONE" }],
+                            userAssignable: true,
+                        },
                     },
                     defaultPermissionSetName: "defaultPermissionSetName",
                     aclEntries: [{ userKey: "userKey", permissionSetName: "permissionSetName" }],
@@ -167,6 +172,7 @@ describe("PipelinesClient", () => {
                     lastSavedTimestamp: 1646870400000,
                 },
             ],
+            cursor: "cursor",
         };
 
         server.mockEndpoint().get("/v2/pipelines").respondWith().statusCode(200).jsonBody(rawResponseBody).build();

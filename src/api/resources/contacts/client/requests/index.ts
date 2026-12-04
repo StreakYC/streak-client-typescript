@@ -1,5 +1,11 @@
 export type { ContactCreate } from "./ContactCreate.js";
 export type { ContactUpdate } from "./ContactUpdate.js";
+export type { CreateContactFieldRequest } from "./CreateContactFieldRequest.js";
+export type { DeleteContactFieldRequest } from "./DeleteContactFieldRequest.js";
 export type { DeleteContactRequest } from "./DeleteContactRequest.js";
+export type { GetContactFieldRequest } from "./GetContactFieldRequest.js";
 export type { GetContactRequest } from "./GetContactRequest.js";
+export type { ListContactFieldsRequest } from "./ListContactFieldsRequest.js";
 export type { ListContactsRequest } from "./ListContactsRequest.js";
+export type { UpdateContactFieldRequest } from "./UpdateContactFieldRequest.js";
+export type { UpdateContactFieldValueRequest } from "./UpdateContactFieldValueRequest.js";

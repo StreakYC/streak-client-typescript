@@ -9,5 +9,5 @@ export interface TeamAclEntry {
     /** Permission set assigned to the user. */
     permissionSetName: string;
     /** Whether the permission is fixed and cannot be edited by the requester. */
-    isReadOnly?: boolean | undefined;
+    isReadOnly: boolean;
 }

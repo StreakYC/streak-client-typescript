@@ -19,13 +19,15 @@ describe("CommentsClient", () => {
                     newsfeedEntryKey: "newsfeedEntryKey",
                     timestamp: 1646870400000,
                     message: "message",
-                    mentions: [{ userKey: "userKey" }],
+                    mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
                     parent: "parent",
                     children: ["children"],
-                    reactionSummary: [{ emoji: "emoji", users: [{ userKey: "userKey" }] }],
+                    reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
+                    reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
                     lastSavedTimestamp: 1646870400000,
                 },
             ],
+            cursor: "cursor",
         };
 
         server
@@ -57,6 +59,7 @@ describe("CommentsClient", () => {
             mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
             parent: "parent",
             children: ["children"],
+            reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
             reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
             lastSavedTimestamp: 1646870400000,
         };
@@ -92,6 +95,7 @@ describe("CommentsClient", () => {
             mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
             parent: "parent",
             children: ["children"],
+            reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
             reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
             lastSavedTimestamp: 1646870400000,
         };
@@ -125,6 +129,7 @@ describe("CommentsClient", () => {
             mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
             parent: "parent",
             children: ["children"],
+            reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
             reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
             lastSavedTimestamp: 1646870400000,
         };
@@ -179,6 +184,7 @@ describe("CommentsClient", () => {
             mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
             parent: "parent",
             children: ["children"],
+            reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
             reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
             lastSavedTimestamp: 1646870400000,
         };
@@ -216,6 +222,7 @@ describe("CommentsClient", () => {
             mentions: [{ userKey: "userKey", offset: 1, length: 1 }],
             parent: "parent",
             children: ["children"],
+            reactions: [{ emoji: "emoji", timestamp: 1646870400000, userKey: "userKey" }],
             reactionSummary: [{ emoji: "emoji", count: 1, users: [{ userKey: "userKey" }] }],
             lastSavedTimestamp: 1646870400000,
         };

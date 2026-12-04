@@ -426,4 +426,437 @@ export class ContactsClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/teams/{teamKey}/contacts");
     }
+
+    /**
+     * Returns the team's custom contact field definitions, indexed by field key.
+     *
+     * @param {Streak.ListContactFieldsRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.listContactFields({
+     *         teamKey: "teamKey"
+     *     })
+     */
+    public listContactFields(
+        request: Streak.ListContactFieldsRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamFieldDefinitions> {
+        return core.HttpResponsePromise.fromPromise(this.__listContactFields(request, requestOptions));
+    }
+
+    private async __listContactFields(
+        request: Streak.ListContactFieldsRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamFieldDefinitions>> {
+        const { teamKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamFieldDefinitions, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/teams/{teamKey}/contacts/fields",
+        );
+    }
+
+    /**
+     * Creates a custom contact field for a team and assigns its field key.
+     *
+     * @param {Streak.CreateContactFieldRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.createContactField({
+     *         teamKey: "teamKey",
+     *         body: {
+     *             name: "name",
+     *             type: "TEXT_INPUT"
+     *         }
+     *     })
+     */
+    public createContactField(
+        request: Streak.CreateContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__createContactField(request, requestOptions));
+    }
+
+    private async __createContactField(
+        request: Streak.CreateContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/contacts/fields",
+        );
+    }
+
+    /**
+     * Returns one custom contact field definition for a team.
+     *
+     * @param {Streak.GetContactFieldRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.getContactField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public getContactField(
+        request: Streak.GetContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__getContactField(request, requestOptions));
+    }
+
+    private async __getContactField(
+        request: Streak.GetContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, fieldKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/teams/{teamKey}/contacts/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Replaces a custom contact field definition. Omitted optional properties are cleared.
+     *
+     * @param {Streak.UpdateContactFieldRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.updateContactField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey",
+     *         body: {
+     *             name: "name",
+     *             type: "TEXT_INPUT"
+     *         }
+     *     })
+     */
+    public updateContactField(
+        request: Streak.UpdateContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__updateContactField(request, requestOptions));
+    }
+
+    private async __updateContactField(
+        request: Streak.UpdateContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, fieldKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/contacts/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Deletes a custom contact field definition and schedules its stored values for removal.
+     *
+     * @param {Streak.DeleteContactFieldRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.deleteContactField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public deleteContactField(
+        request: Streak.DeleteContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteContactField(request, requestOptions));
+    }
+
+    private async __deleteContactField(
+        request: Streak.DeleteContactFieldRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { teamKey, fieldKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v2/teams/{teamKey}/contacts/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Sets one custom text field value on a contact. An empty string clears its text.
+     *
+     * @param {Streak.UpdateContactFieldValueRequest} request
+     * @param {ContactsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.contacts.updateContactFieldValue({
+     *         teamKey: "teamKey",
+     *         contactKey: "contactKey",
+     *         fieldKey: "fieldKey",
+     *         body: {
+     *             value: "value"
+     *         }
+     *     })
+     */
+    public updateContactFieldValue(
+        request: Streak.UpdateContactFieldValueRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateContactFieldValue(request, requestOptions));
+    }
+
+    private async __updateContactFieldValue(
+        request: Streak.UpdateContactFieldValueRequest,
+        requestOptions?: ContactsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { teamKey, contactKey, fieldKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/${core.url.encodePathParam(contactKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/contacts/{contactKey}/fields/{fieldKey}",
+        );
+    }
 }

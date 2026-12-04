@@ -40,7 +40,7 @@ export interface Pipeline {
     /** Source that created the pipeline. */
     creationSourceType: Streak.ActivitySourceType;
     /** Current number of boxes in the pipeline. */
-    boxCount?: number | undefined;
+    boxCount: number;
     /** Timestamp when the pipeline was last persisted, in epoch milliseconds. */
     lastSavedTimestamp: number;
 }

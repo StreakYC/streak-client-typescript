@@ -449,4 +449,437 @@ export class OrganizationsClient {
             "/v2/teams/{teamKey}/organizations",
         );
     }
+
+    /**
+     * Returns the team's custom organization field definitions, indexed by field key.
+     *
+     * @param {Streak.ListOrganizationFieldsRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.listOrganizationFields({
+     *         teamKey: "teamKey"
+     *     })
+     */
+    public listOrganizationFields(
+        request: Streak.ListOrganizationFieldsRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamFieldDefinitions> {
+        return core.HttpResponsePromise.fromPromise(this.__listOrganizationFields(request, requestOptions));
+    }
+
+    private async __listOrganizationFields(
+        request: Streak.ListOrganizationFieldsRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamFieldDefinitions>> {
+        const { teamKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamFieldDefinitions, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/teams/{teamKey}/organizations/fields",
+        );
+    }
+
+    /**
+     * Creates a custom organization field for a team and assigns its field key.
+     *
+     * @param {Streak.CreateOrganizationFieldRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.createOrganizationField({
+     *         teamKey: "teamKey",
+     *         body: {
+     *             name: "name",
+     *             type: "TEXT_INPUT"
+     *         }
+     *     })
+     */
+    public createOrganizationField(
+        request: Streak.CreateOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__createOrganizationField(request, requestOptions));
+    }
+
+    private async __createOrganizationField(
+        request: Streak.CreateOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/organizations/fields",
+        );
+    }
+
+    /**
+     * Returns one custom organization field definition for a team.
+     *
+     * @param {Streak.GetOrganizationFieldRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.getOrganizationField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public getOrganizationField(
+        request: Streak.GetOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__getOrganizationField(request, requestOptions));
+    }
+
+    private async __getOrganizationField(
+        request: Streak.GetOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, fieldKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/teams/{teamKey}/organizations/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Replaces a custom organization field definition. Omitted optional properties are cleared.
+     *
+     * @param {Streak.UpdateOrganizationFieldRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.updateOrganizationField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey",
+     *         body: {
+     *             name: "name",
+     *             type: "TEXT_INPUT"
+     *         }
+     *     })
+     */
+    public updateOrganizationField(
+        request: Streak.UpdateOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TeamField> {
+        return core.HttpResponsePromise.fromPromise(this.__updateOrganizationField(request, requestOptions));
+    }
+
+    private async __updateOrganizationField(
+        request: Streak.UpdateOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TeamField>> {
+        const { teamKey, fieldKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TeamField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/organizations/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Deletes a custom organization field definition and schedules its stored values for removal.
+     *
+     * @param {Streak.DeleteOrganizationFieldRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.deleteOrganizationField({
+     *         teamKey: "teamKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public deleteOrganizationField(
+        request: Streak.DeleteOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteOrganizationField(request, requestOptions));
+    }
+
+    private async __deleteOrganizationField(
+        request: Streak.DeleteOrganizationFieldRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { teamKey, fieldKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v2/teams/{teamKey}/organizations/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Sets one custom text field value on an organization. An empty string clears its text.
+     *
+     * @param {Streak.UpdateOrganizationFieldValueRequest} request
+     * @param {OrganizationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.organizations.updateOrganizationFieldValue({
+     *         teamKey: "teamKey",
+     *         organizationKey: "organizationKey",
+     *         fieldKey: "fieldKey",
+     *         body: {
+     *             value: "value"
+     *         }
+     *     })
+     */
+    public updateOrganizationFieldValue(
+        request: Streak.UpdateOrganizationFieldValueRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateOrganizationFieldValue(request, requestOptions));
+    }
+
+    private async __updateOrganizationFieldValue(
+        request: Streak.UpdateOrganizationFieldValueRequest,
+        requestOptions?: OrganizationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { teamKey, organizationKey, fieldKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/${core.url.encodePathParam(organizationKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/teams/{teamKey}/organizations/{organizationKey}/fields/{fieldKey}",
+        );
+    }
 }

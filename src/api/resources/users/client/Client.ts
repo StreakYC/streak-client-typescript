@@ -227,14 +227,14 @@ export class UsersClient {
     public getUsersOnTeam(
         request: Streak.GetUsersOnTeamRequest,
         requestOptions?: UsersClient.RequestOptions,
-    ): core.HttpResponsePromise<Streak.UserListResponse> {
+    ): core.HttpResponsePromise<Streak.UserListResponseWithPaging> {
         return core.HttpResponsePromise.fromPromise(this.__getUsersOnTeam(request, requestOptions));
     }
 
     private async __getUsersOnTeam(
         request: Streak.GetUsersOnTeamRequest,
         requestOptions?: UsersClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Streak.UserListResponse>> {
+    ): Promise<core.WithRawResponse<Streak.UserListResponseWithPaging>> {
         const { teamKey } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -259,7 +259,7 @@ export class UsersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Streak.UserListResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as Streak.UserListResponseWithPaging, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -271,5 +271,123 @@ export class UsersClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/teams/{teamKey}/users");
+    }
+
+    /**
+     * Returns the authenticated user's settings.
+     *
+     * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.users.getUserSettings()
+     */
+    public getUserSettings(requestOptions?: UsersClient.RequestOptions): core.HttpResponsePromise<Streak.UserSettings> {
+        return core.HttpResponsePromise.fromPromise(this.__getUserSettings(requestOptions));
+    }
+
+    private async __getUserSettings(
+        requestOptions?: UsersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.UserSettings>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                "v2/users/me/settings",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.UserSettings, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/users/me/settings");
+    }
+
+    /**
+     * Updates the supplied settings fields. Omitted fields remain unchanged. Specifying an individual field as null resets it to its default value.
+     *
+     * @param {Streak.UserSettingsV2Body} request
+     * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.users.updateUserSettings()
+     */
+    public updateUserSettings(
+        request: Streak.UserSettingsV2Body = {},
+        requestOptions?: UsersClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.UserSettings> {
+        return core.HttpResponsePromise.fromPromise(this.__updateUserSettings(request, requestOptions));
+    }
+
+    private async __updateUserSettings(
+        request: Streak.UserSettingsV2Body = {},
+        requestOptions?: UsersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.UserSettings>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                "v2/users/me/settings",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.UserSettings, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/users/me/settings");
     }
 }

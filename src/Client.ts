@@ -9,9 +9,11 @@ import { MeetingsClient } from "./api/resources/meetings/client/Client.js";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client.js";
 import { PipelineStagesClient } from "./api/resources/pipelineStages/client/Client.js";
 import { PipelinesClient } from "./api/resources/pipelines/client/Client.js";
+import { SnippetsClient } from "./api/resources/snippets/client/Client.js";
 import { TasksClient } from "./api/resources/tasks/client/Client.js";
 import { TeamsClient } from "./api/resources/teams/client/Client.js";
 import { UsersClient } from "./api/resources/users/client/Client.js";
+import { WebhooksClient } from "./api/resources/webhooks/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "./BaseClient.js";
 import { mergeHeaders } from "./core/headers.js";
@@ -38,7 +40,9 @@ export class StreakClient {
     protected _tasks: TasksClient | undefined;
     protected _contacts: ContactsClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
+    protected _snippets: SnippetsClient | undefined;
     protected _pipelineStages: PipelineStagesClient | undefined;
+    protected _webhooks: WebhooksClient | undefined;
     protected _teams: TeamsClient | undefined;
 
     constructor(options: StreakClient.Options) {
@@ -81,8 +85,16 @@ export class StreakClient {
         return (this._organizations ??= new OrganizationsClient(this._options));
     }
 
+    public get snippets(): SnippetsClient {
+        return (this._snippets ??= new SnippetsClient(this._options));
+    }
+
     public get pipelineStages(): PipelineStagesClient {
         return (this._pipelineStages ??= new PipelineStagesClient(this._options));
+    }
+
+    public get webhooks(): WebhooksClient {
+        return (this._webhooks ??= new WebhooksClient(this._options));
     }
 
     public get teams(): TeamsClient {

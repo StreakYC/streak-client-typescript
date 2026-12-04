@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -23,6 +24,492 @@ export class BoxesClient {
 
     constructor(options: BoxesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    /**
+     * Returns a box by key, including its custom fields, linked records and activity statistics.
+     *
+     * @param {Streak.GetBoxRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.getBox({
+     *         boxKey: "boxKey"
+     *     })
+     */
+    public getBox(
+        request: Streak.GetBoxRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.Box> {
+        return core.HttpResponsePromise.fromPromise(this.__getBox(request, requestOptions));
+    }
+
+    private async __getBox(
+        request: Streak.GetBoxRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.Box>> {
+        const { boxKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.Box, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/boxes/{boxKey}");
+    }
+
+    /**
+     * Applies the supplied properties to a box. Omitted or null properties leave values unchanged.
+     *
+     * @param {Streak.BoxUpdateBody} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.updateBox({
+     *         boxKey: "boxKey"
+     *     })
+     */
+    public updateBox(
+        request: Streak.BoxUpdateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.Box> {
+        return core.HttpResponsePromise.fromPromise(this.__updateBox(request, requestOptions));
+    }
+
+    private async __updateBox(
+        request: Streak.BoxUpdateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.Box>> {
+        const { boxKey, overrideValidator, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            overrideValidator,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.Box, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/boxes/{boxKey}");
+    }
+
+    /**
+     * Deletes a box and all of its contents. Leaves linked boxes, contacts and orgs untouched.
+     *
+     * @param {Streak.DeleteBoxRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.deleteBox({
+     *         boxKey: "boxKey"
+     *     })
+     */
+    public deleteBox(
+        request: Streak.DeleteBoxRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__deleteBox(request, requestOptions));
+    }
+
+    private async __deleteBox(
+        request: Streak.DeleteBoxRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { boxKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/v1/boxes/{boxKey}");
+    }
+
+    /**
+     * Returns the box's custom field values in pipeline field order. Unset values are omitted.
+     *
+     * @param {Streak.ListBoxFieldsRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.listBoxFields({
+     *         boxKey: "boxKey"
+     *     })
+     */
+    public listBoxFields(
+        request: Streak.ListBoxFieldsRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxField[]> {
+        return core.HttpResponsePromise.fromPromise(this.__listBoxFields(request, requestOptions));
+    }
+
+    private async __listBoxFields(
+        request: Streak.ListBoxFieldsRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxField[]>> {
+        const { boxKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxField[], rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/boxes/{boxKey}/fields");
+    }
+
+    /**
+     * Sets the supplied custom fields. Null or omitted values clear fields. Date values in this legacy response are epoch-millisecond strings.
+     *
+     * @param {Streak.UpdateFieldsRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.updateFields({
+     *         boxKey: "boxKey",
+     *         body: [{
+     *                 key: "key"
+     *             }]
+     *     })
+     */
+    public updateFields(
+        request: Streak.UpdateFieldsRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxField[]> {
+        return core.HttpResponsePromise.fromPromise(this.__updateFields(request, requestOptions));
+    }
+
+    private async __updateFields(
+        request: Streak.UpdateFieldsRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxField[]>> {
+        const { boxKey, overrideValidator, body: _body } = request;
+        const _queryParams: Record<string, unknown> = {
+            overrideValidator,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxField[], rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/boxes/{boxKey}/fields");
+    }
+
+    /**
+     * Returns one custom field value from a box. An unset value is omitted.
+     *
+     * @param {Streak.GetBoxFieldRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.getBoxField({
+     *         boxKey: "boxKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public getBoxField(
+        request: Streak.GetBoxFieldRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxField> {
+        return core.HttpResponsePromise.fromPromise(this.__getBoxField(request, requestOptions));
+    }
+
+    private async __getBoxField(
+        request: Streak.GetBoxFieldRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxField>> {
+        const { boxKey, fieldKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v1/boxes/{boxKey}/fields/{fieldKey}",
+        );
+    }
+
+    /**
+     * Sets a custom field value. Omit value or send null to clear the field.
+     *
+     * @param {Streak.BoxFieldUpdateBody} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.updateField({
+     *         boxKey: "boxKey",
+     *         fieldKey: "fieldKey"
+     *     })
+     */
+    public updateField(
+        request: Streak.BoxFieldUpdateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxField> {
+        return core.HttpResponsePromise.fromPromise(this.__updateField(request, requestOptions));
+    }
+
+    private async __updateField(
+        request: Streak.BoxFieldUpdateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxField>> {
+        const { boxKey, fieldKey, overrideValidator, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            overrideValidator,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxField, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v1/boxes/{boxKey}/fields/{fieldKey}",
+        );
     }
 
     /**
@@ -94,5 +581,747 @@ export class BoxesClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/boxes/{boxKey}/md");
+    }
+
+    /**
+     * Returns boxes recently viewed by the current user, most recently viewed first. Only accessible boxes are returned, so permission filtering may reduce the number of results. Limits above 20 are clamped to 20.
+     *
+     * @param {Streak.GetRecentBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.getRecentBoxes()
+     */
+    public getRecentBoxes(
+        request: Streak.GetRecentBoxesRequest = {},
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getRecentBoxes(request, requestOptions));
+    }
+
+    private async __getRecentBoxes(
+        request: Streak.GetRecentBoxesRequest = {},
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponse>> {
+        const { limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                "v2/boxes/recent",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/boxes/recent");
+    }
+
+    /**
+     * Returns accessible boxes viewed by teammates in the last seven days, ordered by the number of distinct viewers. The current user's views are excluded. Limits above 20 are clamped to 20.
+     *
+     * @param {Streak.GetTrendingBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.getTrendingBoxes()
+     */
+    public getTrendingBoxes(
+        request: Streak.GetTrendingBoxesRequest = {},
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.TrendingBoxListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getTrendingBoxes(request, requestOptions));
+    }
+
+    private async __getTrendingBoxes(
+        request: Streak.GetTrendingBoxesRequest = {},
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.TrendingBoxListResponse>> {
+        const { limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                "v2/boxes/trending",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.TrendingBoxListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/boxes/trending");
+    }
+
+    /**
+     * Returns activity visible to the current user. Items are newest first by default. Replies and attachments are grouped under their parent. Use nextPage alone to continue a page with the same filters and order.
+     *
+     * @param {Streak.GetTimelineRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.getTimeline({
+     *         boxKey: "boxKey"
+     *     })
+     */
+    public getTimeline(
+        request: Streak.GetTimelineRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxTimeline> {
+        return core.HttpResponsePromise.fromPromise(this.__getTimeline(request, requestOptions));
+    }
+
+    private async __getTimeline(
+        request: Streak.GetTimelineRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxTimeline>> {
+        const { boxKey, direction, filters, nextPage, limit } = request;
+        const _queryParams: Record<string, unknown> = {
+            direction: direction != null ? direction : undefined,
+            filters,
+            nextPage,
+            limit,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/boxes/${core.url.encodePathParam(boxKey)}/timeline`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxTimeline, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2/boxes/{boxKey}/timeline");
+    }
+
+    /**
+     * Returns accessible boxes linked to a contact. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+     *
+     * @param {Streak.ListContactBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.listContactBoxes({
+     *         contactKey: "contactKey"
+     *     })
+     */
+    public listContactBoxes(
+        request: Streak.ListContactBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponseWithPaging> {
+        return core.HttpResponsePromise.fromPromise(this.__listContactBoxes(request, requestOptions));
+    }
+
+    private async __listContactBoxes(
+        request: Streak.ListContactBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponseWithPaging>> {
+        const { contactKey, cursor } = request;
+        const _queryParams: Record<string, unknown> = {
+            cursor,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/contacts/${core.url.encodePathParam(contactKey)}/boxes`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponseWithPaging, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/contacts/{contactKey}/boxes",
+        );
+    }
+
+    /**
+     * Returns accessible boxes linked to an organization. Pass the returned cursor to continue. hasNextPage indicates whether a continuation cursor is available, even if permission filtering leaves the results empty.
+     *
+     * @param {Streak.ListOrganizationBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.listOrganizationBoxes({
+     *         organizationKey: "organizationKey"
+     *     })
+     */
+    public listOrganizationBoxes(
+        request: Streak.ListOrganizationBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponseWithPaging> {
+        return core.HttpResponsePromise.fromPromise(this.__listOrganizationBoxes(request, requestOptions));
+    }
+
+    private async __listOrganizationBoxes(
+        request: Streak.ListOrganizationBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponseWithPaging>> {
+        const { organizationKey, cursor } = request;
+        const _queryParams: Record<string, unknown> = {
+            cursor,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/organizations/${core.url.encodePathParam(organizationKey)}/boxes`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponseWithPaging, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/organizations/{organizationKey}/boxes",
+        );
+    }
+
+    /**
+     * Returns boxes the current user can read in a pipeline. Omit limit to return all matching boxes. Pagination is applied before permission filtering.
+     *
+     * @param {Streak.ListBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.listBoxes({
+     *         pipelineKey: "pipelineKey"
+     *     })
+     */
+    public listBoxes(
+        request: Streak.ListBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponseWithPaging> {
+        return core.HttpResponsePromise.fromPromise(this.__listBoxes(request, requestOptions));
+    }
+
+    private async __listBoxes(
+        request: Streak.ListBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponseWithPaging>> {
+        const { pipelineKey, assignedToKey, sortBy, stageKey, limit, page } = request;
+        const _queryParams: Record<string, unknown> = {
+            assignedToKey,
+            sortBy: sortBy != null ? sortBy : undefined,
+            stageKey,
+            limit,
+            page,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponseWithPaging, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2/pipelines/{pipelineKey}/boxes",
+        );
+    }
+
+    /**
+     * Creates a box in the specified pipeline
+     *
+     * @param {Streak.BoxCreateBody} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.createBox({
+     *         pipelineKey: "pipelineKey",
+     *         name: "name"
+     *     })
+     */
+    public createBox(
+        request: Streak.BoxCreateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.Box> {
+        return core.HttpResponsePromise.fromPromise(this.__createBox(request, requestOptions));
+    }
+
+    private async __createBox(
+        request: Streak.BoxCreateBody,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.Box>> {
+        const { pipelineKey, overrideValidator, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            overrideValidator,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.Box, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/pipelines/{pipelineKey}/boxes",
+        );
+    }
+
+    /**
+     * Deletes the supplied boxes and their related records. Duplicate keys and missing boxes are ignored.
+     *
+     * @param {Streak.BatchDeleteBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.batchDeleteBoxes({
+     *         pipelineKey: "pipelineKey",
+     *         body: ["string"]
+     *     })
+     */
+    public batchDeleteBoxes(
+        request: Streak.BatchDeleteBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.OperationResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__batchDeleteBoxes(request, requestOptions));
+    }
+
+    private async __batchDeleteBoxes(
+        request: Streak.BatchDeleteBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.OperationResponse>> {
+        const { pipelineKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/delete`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.OperationResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/pipelines/{pipelineKey}/boxes/batch/delete",
+        );
+    }
+
+    /**
+     * Returns boxes for the supplied keys. Missing or inaccessible boxes are omitted. All boxes must belong to the pipeline in the URL
+     *
+     * @param {Streak.BatchGetBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.batchGetBoxes({
+     *         pipelineKey: "pipelineKey",
+     *         body: ["string"]
+     *     })
+     */
+    public batchGetBoxes(
+        request: Streak.BatchGetBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__batchGetBoxes(request, requestOptions));
+    }
+
+    private async __batchGetBoxes(
+        request: Streak.BatchGetBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponse>> {
+        const { pipelineKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/get`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/pipelines/{pipelineKey}/boxes/batch/get",
+        );
+    }
+
+    /**
+     * Updates the supplied boxes in a pipeline. Every box must exist and be editable by the current user.
+     *
+     * @param {Streak.BatchUpdateBoxesRequest} request
+     * @param {BoxesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.boxes.batchUpdateBoxes({
+     *         pipelineKey: "pipelineKey",
+     *         body: [{
+     *                 boxKey: "boxKey"
+     *             }]
+     *     })
+     */
+    public batchUpdateBoxes(
+        request: Streak.BatchUpdateBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.BoxListResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__batchUpdateBoxes(request, requestOptions));
+    }
+
+    private async __batchUpdateBoxes(
+        request: Streak.BatchUpdateBoxesRequest,
+        requestOptions?: BoxesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.BoxListResponse>> {
+        const { pipelineKey, overrideValidator, body: _body } = request;
+        const _queryParams: Record<string, unknown> = {
+            overrideValidator,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/update`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.BoxListResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2/pipelines/{pipelineKey}/boxes/batch/update",
+        );
     }
 }
