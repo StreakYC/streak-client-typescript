@@ -63,7 +63,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/comments`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/comments`,
             ),
             method: "GET",
             headers: _headers,
@@ -127,7 +127,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/comments`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/comments`,
             ),
             method: "POST",
             headers: _headers,
@@ -193,7 +193,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/comments/${core.url.encodePathParam(commentKey)}`,
+                `v2/comments/${core.url.encodePathParam(commentKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -256,7 +256,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/comments/${core.url.encodePathParam(commentKey)}`,
+                `v2/comments/${core.url.encodePathParam(commentKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -322,7 +322,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/comments/${core.url.encodePathParam(commentKey)}`,
+                `v2/comments/${core.url.encodePathParam(commentKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -388,7 +388,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/comments/${core.url.encodePathParam(commentKey)}/react`,
+                `v2/comments/${core.url.encodePathParam(commentKey, errors.StreakError)}/react`,
             ),
             method: "POST",
             headers: _headers,
@@ -462,7 +462,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/comments/${core.url.encodePathParam(commentKey)}/unreact`,
+                `v2/comments/${core.url.encodePathParam(commentKey, errors.StreakError)}/unreact`,
             ),
             method: "POST",
             headers: _headers,

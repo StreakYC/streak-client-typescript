@@ -63,7 +63,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/pipelines/${core.url.encodePathParam(pipelineKey)}/fields`,
+                `v1/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/fields`,
             ),
             method: "GET",
             headers: _headers,
@@ -132,7 +132,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/pipelines/${core.url.encodePathParam(pipelineKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v1/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -204,7 +204,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/pipelines/${core.url.encodePathParam(pipelineKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v1/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -280,7 +280,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/pipelines/${core.url.encodePathParam(pipelineKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v1/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -488,7 +488,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -551,7 +551,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -617,7 +617,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -689,7 +689,7 @@ export class PipelinesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/fields`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/fields`,
             ),
             method: "POST",
             headers: _headers,

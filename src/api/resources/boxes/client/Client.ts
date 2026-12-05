@@ -63,7 +63,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -129,7 +129,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -199,7 +199,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -262,7 +262,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/fields`,
             ),
             method: "GET",
             headers: _headers,
@@ -331,7 +331,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/fields`,
             ),
             method: "POST",
             headers: _headers,
@@ -402,7 +402,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -474,7 +474,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -552,7 +552,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/boxes/${core.url.encodePathParam(boxKey)}/md`,
+                `v1/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/md`,
             ),
             method: "GET",
             headers: _headers,
@@ -762,7 +762,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/timeline`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/timeline`,
             ),
             method: "GET",
             headers: _headers,
@@ -832,7 +832,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/contacts/${core.url.encodePathParam(contactKey)}/boxes`,
+                `v2/contacts/${core.url.encodePathParam(contactKey, errors.StreakError)}/boxes`,
             ),
             method: "GET",
             headers: _headers,
@@ -907,7 +907,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/organizations/${core.url.encodePathParam(organizationKey)}/boxes`,
+                `v2/organizations/${core.url.encodePathParam(organizationKey, errors.StreakError)}/boxes`,
             ),
             method: "GET",
             headers: _headers,
@@ -986,7 +986,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/boxes`,
             ),
             method: "GET",
             headers: _headers,
@@ -1062,7 +1062,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/boxes`,
             ),
             method: "POST",
             headers: _headers,
@@ -1138,7 +1138,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/delete`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/boxes/batch/delete`,
             ),
             method: "POST",
             headers: _headers,
@@ -1210,7 +1210,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/get`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/boxes/batch/get`,
             ),
             method: "POST",
             headers: _headers,
@@ -1287,7 +1287,7 @@ export class BoxesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/boxes/batch/update`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/boxes/batch/update`,
             ),
             method: "POST",
             headers: _headers,

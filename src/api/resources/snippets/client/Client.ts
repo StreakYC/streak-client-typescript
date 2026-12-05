@@ -67,7 +67,7 @@ export class SnippetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/pipelines/${core.url.encodePathParam(pipelineKey)}/snippets`,
+                `v2/pipelines/${core.url.encodePathParam(pipelineKey, errors.StreakError)}/snippets`,
             ),
             method: "GET",
             headers: _headers,
@@ -274,7 +274,7 @@ export class SnippetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/snippets/${core.url.encodePathParam(snippetKey)}`,
+                `v2/snippets/${core.url.encodePathParam(snippetKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -337,7 +337,7 @@ export class SnippetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/snippets/${core.url.encodePathParam(snippetKey)}`,
+                `v2/snippets/${core.url.encodePathParam(snippetKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -403,7 +403,7 @@ export class SnippetsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/snippets/${core.url.encodePathParam(snippetKey)}`,
+                `v2/snippets/${core.url.encodePathParam(snippetKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,

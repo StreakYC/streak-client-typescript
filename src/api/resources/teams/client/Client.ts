@@ -129,7 +129,7 @@ export class TeamsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -192,7 +192,7 @@ export class TeamsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,

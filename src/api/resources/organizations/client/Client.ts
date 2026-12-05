@@ -126,7 +126,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/organizations/${core.url.encodePathParam(organizationKey)}`,
+                `v2/organizations/${core.url.encodePathParam(organizationKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -194,7 +194,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/organizations/${core.url.encodePathParam(organizationKey)}`,
+                `v2/organizations/${core.url.encodePathParam(organizationKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -265,7 +265,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/organizations/${core.url.encodePathParam(organizationKey)}`,
+                `v2/organizations/${core.url.encodePathParam(organizationKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -337,7 +337,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations`,
             ),
             method: "GET",
             headers: _headers,
@@ -412,7 +412,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations`,
             ),
             method: "POST",
             headers: _headers,
@@ -487,7 +487,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/fields`,
             ),
             method: "GET",
             headers: _headers,
@@ -559,7 +559,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/fields`,
             ),
             method: "POST",
             headers: _headers,
@@ -631,7 +631,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -704,7 +704,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -776,7 +776,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -849,7 +849,7 @@ export class OrganizationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/organizations/${core.url.encodePathParam(organizationKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/organizations/${core.url.encodePathParam(organizationKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,

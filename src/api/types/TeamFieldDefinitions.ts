@@ -5,4 +5,6 @@ import type * as Streak from "../index.js";
 /**
  * Custom contact or organization field definitions indexed by stable field key.
  */
-export type TeamFieldDefinitions = Record<string, Streak.TeamField>;
+export type TeamFieldDefinitions = {
+    [key: string]: Streak.TeamField;
+};

@@ -68,7 +68,7 @@ export class TasksClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/tasks`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/tasks`,
             ),
             method: "GET",
             headers: _headers,
@@ -136,7 +136,7 @@ export class TasksClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/tasks`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/tasks`,
             ),
             method: "POST",
             headers: _headers,
@@ -275,7 +275,7 @@ export class TasksClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/tasks/${core.url.encodePathParam(taskKey)}`,
+                `v2/tasks/${core.url.encodePathParam(taskKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -338,7 +338,7 @@ export class TasksClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/tasks/${core.url.encodePathParam(taskKey)}`,
+                `v2/tasks/${core.url.encodePathParam(taskKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -404,7 +404,7 @@ export class TasksClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/tasks/${core.url.encodePathParam(taskKey)}`,
+                `v2/tasks/${core.url.encodePathParam(taskKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,

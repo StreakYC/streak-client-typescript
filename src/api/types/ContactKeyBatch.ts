@@ -2,4 +2,6 @@
 
 import type * as Streak from "../index.js";
 
-export type ContactKeyBatch = Record<string, Streak.Contact>;
+export type ContactKeyBatch = {
+    [key: string]: Streak.Contact;
+};

@@ -67,7 +67,7 @@ export class MeetingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/meetings`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/meetings`,
             ),
             method: "GET",
             headers: _headers,
@@ -136,7 +136,7 @@ export class MeetingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/boxes/${core.url.encodePathParam(boxKey)}/meetings`,
+                `v2/boxes/${core.url.encodePathParam(boxKey, errors.StreakError)}/meetings`,
             ),
             method: "POST",
             headers: _headers,
@@ -202,7 +202,7 @@ export class MeetingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/meetings/${core.url.encodePathParam(meetingKey)}`,
+                `v2/meetings/${core.url.encodePathParam(meetingKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -265,7 +265,7 @@ export class MeetingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/meetings/${core.url.encodePathParam(meetingKey)}`,
+                `v2/meetings/${core.url.encodePathParam(meetingKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -331,7 +331,7 @@ export class MeetingsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/meetings/${core.url.encodePathParam(meetingKey)}`,
+                `v2/meetings/${core.url.encodePathParam(meetingKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,

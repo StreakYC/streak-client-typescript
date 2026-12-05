@@ -118,7 +118,7 @@ export class UsersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/users/${core.url.encodePathParam(userKey)}`,
+                `v1/users/${core.url.encodePathParam(userKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -181,7 +181,7 @@ export class UsersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/users/${core.url.encodePathParam(userKey)}`,
+                `v1/users/${core.url.encodePathParam(userKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -247,7 +247,7 @@ export class UsersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/users`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/users`,
             ),
             method: "GET",
             headers: _headers,

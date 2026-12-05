@@ -126,7 +126,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/contacts/${core.url.encodePathParam(contactKey)}`,
+                `v2/contacts/${core.url.encodePathParam(contactKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -189,7 +189,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/contacts/${core.url.encodePathParam(contactKey)}`,
+                `v2/contacts/${core.url.encodePathParam(contactKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -255,7 +255,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/contacts/${core.url.encodePathParam(contactKey)}`,
+                `v2/contacts/${core.url.encodePathParam(contactKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -324,7 +324,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts`,
             ),
             method: "GET",
             headers: _headers,
@@ -394,7 +394,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts`,
             ),
             method: "POST",
             headers: _headers,
@@ -464,7 +464,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/fields`,
             ),
             method: "GET",
             headers: _headers,
@@ -536,7 +536,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/fields`,
             ),
             method: "POST",
             headers: _headers,
@@ -608,7 +608,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -681,7 +681,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -753,7 +753,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -826,7 +826,7 @@ export class ContactsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v2/teams/${core.url.encodePathParam(teamKey)}/contacts/${core.url.encodePathParam(contactKey)}/fields/${core.url.encodePathParam(fieldKey)}`,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/contacts/${core.url.encodePathParam(contactKey, errors.StreakError)}/fields/${core.url.encodePathParam(fieldKey, errors.StreakError)}`,
             ),
             method: "POST",
             headers: _headers,

@@ -199,7 +199,7 @@ export class ApiKeysClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.StreakEnvironment.Default,
-                `v1/apikeys/${core.url.encodePathParam(apiKeyKey)}`,
+                `v1/apikeys/${core.url.encodePathParam(apiKeyKey, errors.StreakError)}`,
             ),
             method: "DELETE",
             headers: _headers,
