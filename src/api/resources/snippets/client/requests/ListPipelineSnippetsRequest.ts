@@ -7,7 +7,10 @@
  *     }
  */
 export interface ListPipelineSnippetsRequest {
+    /** Key of the pipeline whose shared templates to list. */
     pipelineKey: string;
+    /** Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText. */
+    includeTemplate?: boolean;
     /** Number of items to return. */
     limit?: number;
     /** Zero-based page number */

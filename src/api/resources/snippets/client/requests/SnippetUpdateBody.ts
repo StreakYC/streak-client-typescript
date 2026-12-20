@@ -10,11 +10,11 @@ export interface SnippetUpdateBody {
     snippetKey: string;
     /** New name; must be nonblank and at most 499 characters. */
     snippetName?: string | null;
-    /** New email body; an empty string clears the body. */
+    /** Entire replacement body in the existing snippetType format. An empty string clears it. */
     snippetText?: string | null;
     /** New email subject; an empty string clears the subject. */
     subject?: string | null;
-    /** New insertion shortcut; an empty string removes the shortcut. */
+    /** New Gmail shortcut. Cannot start with + or @. An empty string removes it. */
     snippetKeyShortcut?: string | null;
     /** Destination pipeline. Sharing a personal snippet also requires partOfPipeline to be true. */
     pipelineKey?: string | null;

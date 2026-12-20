@@ -5,7 +5,9 @@
  *     {}
  */
 export interface ListSnippetsRequest {
-    /** Text to find in snippet names or shortcuts. */
+    /** Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText. */
+    includeTemplate?: boolean;
+    /** Case-insensitive text to find in names, shortcuts, subjects or visible email text. Omit to list snippets newest first. */
     query?: string | null;
     /** Number of items to return. */
     limit?: number;

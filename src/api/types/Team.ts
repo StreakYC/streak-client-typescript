@@ -18,6 +18,10 @@ export interface Team {
     name: string;
     /** Whether sharing outside the team is restricted. */
     sharingRestrictedToTeam: boolean;
+    /** Whether only team owners can create API keys. */
+    apiKeyCreationRestrictedToOwners: boolean;
+    /** Whether only team owners can connect to Streak through MCP. */
+    mcpAccessRestrictedToOwners: boolean;
     /** Whether requests to join the team are approved automatically. */
     automaticallyApproveJoinRequests: boolean;
     /** Whether invoice emails are sent automatically for this team. */

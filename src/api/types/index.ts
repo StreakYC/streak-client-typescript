@@ -119,6 +119,7 @@ export * from "./SharedDraft.js";
 export * from "./SharedDraftTimelineEntry.js";
 export * from "./Snippet.js";
 export * from "./SnippetListResponseWithPaging.js";
+export * from "./SnippetTemplate.js";
 export * from "./SnippetType.js";
 export * from "./Status.js";
 export * from "./Task.js";

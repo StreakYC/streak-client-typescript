@@ -10,12 +10,14 @@ export interface Snippet {
     key: string;
     /** Name of the snippet. */
     snippetName?: (string | null) | undefined;
-    /** Email body, interpreted according to snippetType. */
+    /** Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format. */
     snippetText?: (string | null) | undefined;
     /** Whether the body contains HTML or plain text. */
     snippetType: Streak.SnippetType;
-    /** Optional email subject. */
+    /** Original email subject, if set. */
     subject?: (string | null) | undefined;
+    /** Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false. */
+    template?: (Streak.SnippetTemplate | null) | undefined;
     /** Shortcut typed to insert the snippet. */
     snippetKeyShortcut?: (string | null) | undefined;
     /** User who owns the snippet; updates set this to the editor. */

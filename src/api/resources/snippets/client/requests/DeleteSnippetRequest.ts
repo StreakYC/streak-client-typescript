@@ -7,5 +7,6 @@
  *     }
  */
 export interface DeleteSnippetRequest {
+    /** Key of the saved template to delete. */
     snippetKey: string;
 }

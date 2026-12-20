@@ -9,13 +9,13 @@
 export interface SnippetCreateBody {
     /** Snippet name; must be nonblank and at most 499 characters. */
     snippetName: string;
-    /** Email body, in the format selected by snippetType. */
+    /** Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'. */
     snippetText?: string | null;
-    /** Format of the email body; omitted or null uses HTML. */
+    /** Use TEXT for plain text or HTML for markup. Defaults to HTML. */
     snippetType?: string | null;
     /** Optional email subject. */
     subject?: string | null;
-    /** Optional insertion shortcut. */
+    /** Shortcut to type in Gmail to insert this template. Cannot start with + or @. */
     snippetKeyShortcut?: string | null;
     /** Pipeline to share the snippet with; omit to create a personal snippet. */
     pipelineKey?: string | null;
