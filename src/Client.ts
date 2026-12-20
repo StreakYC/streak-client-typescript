@@ -7,7 +7,6 @@ import { CommentsClient } from "./api/resources/comments/client/Client.js";
 import { ContactsClient } from "./api/resources/contacts/client/Client.js";
 import { MeetingsClient } from "./api/resources/meetings/client/Client.js";
 import { OrganizationsClient } from "./api/resources/organizations/client/Client.js";
-import { PipelineStagesClient } from "./api/resources/pipelineStages/client/Client.js";
 import { PipelinesClient } from "./api/resources/pipelines/client/Client.js";
 import { SnippetsClient } from "./api/resources/snippets/client/Client.js";
 import { TasksClient } from "./api/resources/tasks/client/Client.js";
@@ -33,15 +32,14 @@ export class StreakClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<StreakClient.Options>;
     protected _apiKeys: ApiKeysClient | undefined;
     protected _boxes: BoxesClient | undefined;
-    protected _pipelines: PipelinesClient | undefined;
     protected _users: UsersClient | undefined;
     protected _comments: CommentsClient | undefined;
     protected _meetings: MeetingsClient | undefined;
     protected _tasks: TasksClient | undefined;
     protected _contacts: ContactsClient | undefined;
     protected _organizations: OrganizationsClient | undefined;
+    protected _pipelines: PipelinesClient | undefined;
     protected _snippets: SnippetsClient | undefined;
-    protected _pipelineStages: PipelineStagesClient | undefined;
     protected _webhooks: WebhooksClient | undefined;
     protected _teams: TeamsClient | undefined;
 
@@ -55,10 +53,6 @@ export class StreakClient {
 
     public get boxes(): BoxesClient {
         return (this._boxes ??= new BoxesClient(this._options));
-    }
-
-    public get pipelines(): PipelinesClient {
-        return (this._pipelines ??= new PipelinesClient(this._options));
     }
 
     public get users(): UsersClient {
@@ -85,12 +79,12 @@ export class StreakClient {
         return (this._organizations ??= new OrganizationsClient(this._options));
     }
 
-    public get snippets(): SnippetsClient {
-        return (this._snippets ??= new SnippetsClient(this._options));
+    public get pipelines(): PipelinesClient {
+        return (this._pipelines ??= new PipelinesClient(this._options));
     }
 
-    public get pipelineStages(): PipelineStagesClient {
-        return (this._pipelineStages ??= new PipelineStagesClient(this._options));
+    public get snippets(): SnippetsClient {
+        return (this._snippets ??= new SnippetsClient(this._options));
     }
 
     public get webhooks(): WebhooksClient {

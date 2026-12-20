@@ -4,10 +4,10 @@
  * @example
  *     {
  *         pipelineKey: "pipelineKey",
- *         fieldKey: "fieldKey"
+ *         stageKey: "stageKey"
  *     }
  */
-export interface GetFieldRequest {
+export interface DeleteStagesRequest {
     pipelineKey: string;
-    fieldKey: string;
+    stageKey: string;
 }

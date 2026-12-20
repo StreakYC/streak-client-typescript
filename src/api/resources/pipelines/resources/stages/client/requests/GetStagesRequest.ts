@@ -7,7 +7,7 @@
  *         stageKey: "stageKey"
  *     }
  */
-export interface DeleteStageRequest {
+export interface GetStagesRequest {
     pipelineKey: string;
     stageKey: string;
 }

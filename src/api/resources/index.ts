@@ -11,8 +11,6 @@ export * from "./meetings/client/requests/index.js";
 export * as meetings from "./meetings/index.js";
 export * from "./organizations/client/requests/index.js";
 export * as organizations from "./organizations/index.js";
-export * from "./pipelineStages/client/requests/index.js";
-export * as pipelineStages from "./pipelineStages/index.js";
 export * from "./pipelines/client/requests/index.js";
 export * as pipelines from "./pipelines/index.js";
 export * from "./snippets/client/requests/index.js";

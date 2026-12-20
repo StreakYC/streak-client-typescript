@@ -1,6 +1,6 @@
 {
     "name": "@streakyc/streak",
-    "version": "0.8.6",
+    "version": "0.9.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -43,17 +43,6 @@
                 "default": "./dist/cjs/api/resources/boxes/exports.js"
             },
             "default": "./dist/cjs/api/resources/boxes/exports.js"
-        },
-        "./pipelines": {
-            "import": {
-                "types": "./dist/esm/api/resources/pipelines/exports.d.mts",
-                "default": "./dist/esm/api/resources/pipelines/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/pipelines/exports.d.ts",
-                "default": "./dist/cjs/api/resources/pipelines/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/pipelines/exports.js"
         },
         "./users": {
             "import": {
@@ -121,6 +110,17 @@
             },
             "default": "./dist/cjs/api/resources/organizations/exports.js"
         },
+        "./pipelines": {
+            "import": {
+                "types": "./dist/esm/api/resources/pipelines/exports.d.mts",
+                "default": "./dist/esm/api/resources/pipelines/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pipelines/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pipelines/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pipelines/exports.js"
+        },
         "./snippets": {
             "import": {
                 "types": "./dist/esm/api/resources/snippets/exports.d.mts",
@@ -131,17 +131,6 @@
                 "default": "./dist/cjs/api/resources/snippets/exports.js"
             },
             "default": "./dist/cjs/api/resources/snippets/exports.js"
-        },
-        "./pipelineStages": {
-            "import": {
-                "types": "./dist/esm/api/resources/pipelineStages/exports.d.mts",
-                "default": "./dist/esm/api/resources/pipelineStages/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/pipelineStages/exports.d.ts",
-                "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/pipelineStages/exports.js"
         },
         "./webhooks": {
             "import": {
@@ -164,6 +153,28 @@
                 "default": "./dist/cjs/api/resources/teams/exports.js"
             },
             "default": "./dist/cjs/api/resources/teams/exports.js"
+        },
+        "./pipelines/fields": {
+            "import": {
+                "types": "./dist/esm/api/resources/pipelines/resources/fields/exports.d.mts",
+                "default": "./dist/esm/api/resources/pipelines/resources/fields/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pipelines/resources/fields/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pipelines/resources/fields/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pipelines/resources/fields/exports.js"
+        },
+        "./pipelines/stages": {
+            "import": {
+                "types": "./dist/esm/api/resources/pipelines/resources/stages/exports.d.mts",
+                "default": "./dist/esm/api/resources/pipelines/resources/stages/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/pipelines/resources/stages/exports.d.ts",
+                "default": "./dist/cjs/api/resources/pipelines/resources/stages/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/pipelines/resources/stages/exports.js"
         },
         "./package.json": "./package.json"
     },

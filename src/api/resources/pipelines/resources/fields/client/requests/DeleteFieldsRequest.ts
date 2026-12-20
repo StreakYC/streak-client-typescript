@@ -7,7 +7,7 @@
  *         fieldKey: "fieldKey"
  *     }
  */
-export interface DeleteFieldRequest {
+export interface DeleteFieldsRequest {
     pipelineKey: string;
     fieldKey: string;
 }
