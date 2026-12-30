@@ -274,6 +274,74 @@ export class UsersClient {
     }
 
     /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     *
+     * @param {Streak.AgentUserCreateBody} request
+     * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.StreakError}
+     * @throws {@link errors.StreakTimeoutError}
+     *
+     * @example
+     *     await client.users.createAgentUser({
+     *         teamKey: "teamKey",
+     *         name: "name",
+     *         playbook: "playbook"
+     *     })
+     */
+    public createAgentUser(
+        request: Streak.AgentUserCreateBody,
+        requestOptions?: UsersClient.RequestOptions,
+    ): core.HttpResponsePromise<Streak.User> {
+        return core.HttpResponsePromise.fromPromise(this.__createAgentUser(request, requestOptions));
+    }
+
+    private async __createAgentUser(
+        request: Streak.AgentUserCreateBody,
+        requestOptions?: UsersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Streak.User>> {
+        const { teamKey, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.StreakEnvironment.Default,
+                `v2/teams/${core.url.encodePathParam(teamKey, errors.StreakError)}/users`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Streak.User, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.StreakError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2/teams/{teamKey}/users");
+    }
+
+    /**
      * Returns the authenticated user's settings.
      *
      * @param {UsersClient.RequestOptions} requestOptions - Request-specific configuration.

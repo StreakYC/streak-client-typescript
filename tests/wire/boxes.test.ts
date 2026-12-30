@@ -33,7 +33,7 @@ describe("BoxesClient", () => {
             name: "name",
             notes: "notes",
             summarySnippet: "summarySnippet",
-            assignedToSharingEntries: [
+            assignedTo: [
                 {
                     userKey: "userKey",
                     email: "email",
@@ -205,7 +205,7 @@ describe("BoxesClient", () => {
             name: "name",
             notes: "notes",
             summarySnippet: "summarySnippet",
-            assignedToSharingEntries: [
+            assignedTo: [
                 {
                     userKey: "userKey",
                     email: "email",
@@ -495,7 +495,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",
@@ -589,7 +589,7 @@ describe("BoxesClient", () => {
                         firstEmailReceivedTimestamp: 1646870400000,
                         lastEmailSentTimestamp: 1646870400000,
                         lastEmailReceivedTimestamp: 1646870400000,
-                        assignedToSharingEntries: [{ userKey: "userKey" }],
+                        assignedTo: [{ userKey: "userKey" }],
                         followerSharingEntries: [{ userKey: "userKey" }],
                         contacts: [{ key: "key", autoboxingTimestamp: 1646870400000 }],
                         organizations: [{ key: "key", autoboxingTimestamp: 1646870400000 }],
@@ -717,7 +717,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",
@@ -827,7 +827,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",
@@ -937,7 +937,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",
@@ -1044,7 +1044,7 @@ describe("BoxesClient", () => {
             name: "name",
             notes: "notes",
             summarySnippet: "summarySnippet",
-            assignedToSharingEntries: [
+            assignedTo: [
                 {
                     userKey: "userKey",
                     email: "email",
@@ -1248,7 +1248,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",
@@ -1358,7 +1358,7 @@ describe("BoxesClient", () => {
                     name: "name",
                     notes: "notes",
                     summarySnippet: "summarySnippet",
-                    assignedToSharingEntries: [{ userKey: "userKey" }],
+                    assignedTo: [{ userKey: "userKey" }],
                     creatorSharingEntry: { userKey: "userKey" },
                     followerSharingEntries: [{ userKey: "userKey" }],
                     stageKey: "stageKey",

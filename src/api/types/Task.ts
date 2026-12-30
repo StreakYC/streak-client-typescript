@@ -16,7 +16,7 @@ export interface Task {
     creatorKey: string;
     /** The user who created this task. */
     creator: Streak.UserBrief;
-    /** Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default. */
+    /** Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo. */
     assignedTo: Streak.UserBrief[];
     /** Timestamp when this task was created, in epoch milliseconds. */
     creationDate: number;

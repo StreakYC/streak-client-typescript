@@ -16,7 +16,7 @@ export interface TaskCreateBody {
     text: string;
     /** Task due date, in epoch milliseconds. Use -1 to create a task with no due date. */
     dueDate?: number | null;
-    /** Users to assign to this task. Omit to assign the task to the creator. */
+    /** Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task. */
     assignedTo?: Streak.AssigneeInput[] | null;
     /** Key for the meeting this task belongs to, when any. */
     meetingKey?: string | null;

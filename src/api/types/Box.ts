@@ -54,8 +54,8 @@ export interface Box {
     notes?: (string | null) | undefined;
     /** Generated summary snippet for the box. */
     summarySnippet?: (string | null) | undefined;
-    /** Assigned to sharing entries for this box. */
-    assignedToSharingEntries: Streak.UserBrief[];
+    /** Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate. */
+    assignedTo: Streak.UserBrief[];
     /** Creator sharing entry for this box. */
     creatorSharingEntry?: (Streak.UserBrief | null) | undefined;
     /** Follower sharing entries for this box. */
@@ -82,21 +82,21 @@ export interface Box {
     taskIncompleteCount: number;
     /** Task overdue count for this box. */
     taskOverdueCount: number;
-    /** Task assignee key set for this box. */
+    /** User keys for everyone assigned to a task on this box, including completed tasks. */
     taskAssigneeKeySet?: (string[] | null) | undefined;
     /** Soonest task due date for this box, in epoch milliseconds. */
     soonestTaskDueDate?: (number | null) | undefined;
     /** Earliest overdue task due date for this box, in epoch milliseconds. */
     earliestOverdueTaskDueDate?: (number | null) | undefined;
-    /** Overdue task assignee key set for this box. */
+    /** User keys for everyone assigned to an overdue task on this box. */
     overdueTaskAssigneeKeySet?: (string[] | null) | undefined;
-    /** Incomplete task assignee key set for this box. */
+    /** User keys for everyone assigned to an incomplete task on this box. */
     incompleteTaskAssigneeKeySet?: (string[] | null) | undefined;
-    /** Task assignee sharing entry set for this box. */
+    /** Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo. */
     taskAssigneeSharingEntrySet: Streak.UserBrief[];
-    /** Overdue task assignee sharing entry set for this box. */
+    /** Users assigned to one or more overdue tasks on this box. */
     overdueTaskAssigneeSharingEntrySet: Streak.UserBrief[];
-    /** Incomplete task assignee sharing entry set for this box. */
+    /** Users assigned to one or more incomplete tasks on this box. */
     incompleteTaskAssigneeSharingEntrySet: Streak.UserBrief[];
     /** Fraction of box tasks that are complete; zero when there are no tasks. */
     taskPercentageComplete: number;

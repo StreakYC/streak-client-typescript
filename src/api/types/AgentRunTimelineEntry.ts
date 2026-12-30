@@ -3,15 +3,15 @@
 import type * as Streak from "../index.js";
 
 /**
- * An agent run on a box timeline.
+ * An agent session on a box timeline.
  */
 export interface AgentRunTimelineEntry {
     /** Key of the timeline item. */
     key: string;
     /** Time used to order this item, including activity in its children, in epoch milliseconds. */
     timelineDate: number;
-    /** The agent run represented by this entry. */
-    obj: Streak.AgentRunBrief;
+    /** The agent session represented by this entry. */
+    obj: Streak.AgentSession;
     /** Related items, such as comment replies, attachments, and reply drafts. */
     children: Streak.BoxTimelineEntry[];
 }

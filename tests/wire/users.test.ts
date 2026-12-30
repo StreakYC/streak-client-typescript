@@ -177,6 +177,53 @@ describe("UsersClient", () => {
         expect(response).toEqual(rawResponseBody);
     });
 
+    test("createAgentUser", async () => {
+        const server = mockServerPool.createServer();
+        const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { name: "name", playbook: "playbook" };
+        const rawResponseBody = {
+            email: "email",
+            creationTimestamp: 1646870400000,
+            lastUpdatedTimestamp: 1646870400000,
+            lastSavedTimestamp: 1646870400000,
+            lastSeenTimestamp: 1646870400000,
+            googleProfileId: "googleProfileId",
+            googleProfilePhotoUrl: "googleProfilePhotoUrl",
+            avatarIcon: { icon: "smart_toy", foregroundColor: "foregroundColor", backgroundColor: "backgroundColor" },
+            googleProfileLink: "googleProfileLink",
+            googleProfileFullName: "googleProfileFullName",
+            googleProfileFirstName: "googleProfileFirstName",
+            googleProfileLastName: "googleProfileLastName",
+            timezoneId: "timezoneId",
+            userType: "HUMAN",
+            securityReportOnTeamsPipelines: true,
+            externalSharingRestrictionOnTeamsPipelines: true,
+            automaticallySendInvoiceEmails: true,
+            emailsToSendInvoiceTo: ["emailsToSendInvoiceTo"],
+            customerSpecifiedInvoiceData: "customerSpecifiedInvoiceData",
+            firstOauthTimestamp: 1646870400000,
+            wantsTaskDigestEmail: true,
+            displayName: "displayName",
+            key: "key",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/v2/teams/teamKey/users")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.users.createAgentUser({
+            teamKey: "teamKey",
+            name: "name",
+            playbook: "playbook",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
     test("getUserSettings", async () => {
         const server = mockServerPool.createServer();
         const client = new StreakClient({ maxRetries: 0, token: "test", environment: server.baseUrl });

@@ -17,7 +17,7 @@ export interface TaskUpdateBody {
     dueDate?: number | null;
     /** New task completion status. Omit this field to keep existing status unchanged. */
     status?: string | null;
-    /** Replacement users assigned to this task. Omit this field to keep existing assignees unchanged. */
+    /** Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees. */
     assignedTo?: Streak.AssigneeInput[] | null;
     /** Key for the meeting this task belongs to. Omit this field to keep existing meeting unchanged. */
     meetingKey?: string | null;

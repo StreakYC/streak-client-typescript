@@ -12,8 +12,8 @@ export interface BoxBatchUpdateBody {
     stageKey?: (string | null) | undefined;
     /** Custom field values keyed by field key. Null entries leave fields unchanged. */
     fields?: (Record<string, Streak.BoxFieldInput | null> | null) | undefined;
-    /** Users assigned to the box. An empty list removes all assignments. */
-    assignedToSharingEntries?: (Streak.AssigneeInput[] | null) | undefined;
+    /** Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update. */
+    assignedTo?: (Streak.AssigneeInput[] | null) | undefined;
     /** Linked boxes. An empty list removes all links. */
     linkedBoxKeys?: (string[] | null) | undefined;
     /** Users following the box. An empty list removes all followers. */
